@@ -1,4 +1,0 @@
-[tools]
-node = "lts"
-bun = "1.4.4"
-jactionlint = "2.3.0"
