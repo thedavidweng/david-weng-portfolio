@@ -54,13 +54,12 @@ const langClass = (language: string) => `lang lang--${language.toLowerCase()}`;
       data-live
       data-github-user={githubUser}
       data-updated-template={t(copy.updatedLabel)}
-      data-pushed-template={t(copy.pushedLabel)}
     >
       <section class="software-hero" id="top" aria-labelledby="software-title">
         <Container>
           <p class="status-pill">
             <span class="status-pill__dot" aria-hidden="true"></span>
-            <span data-activity>{t(copy.eyebrow)}</span>
+            <span class="status-pill__text">{t(copy.eyebrow)}</span>
           </p>
           <h1 class="poster software-hero__title" id="software-title">{t(copy.title)}</h1>
           <p class="software-hero__lede">{t(copy.lede)}</p>

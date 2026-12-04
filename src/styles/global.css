@@ -2027,7 +2027,8 @@ a.status-pill:focus-visible {
   outline-offset: 3px;
 }
 
-.status-pill [data-activity] {
+.status-pill [data-activity],
+.status-pill__text {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
