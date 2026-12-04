@@ -92,7 +92,7 @@ async function runCurlChecks() {
 
   const checks = [
     ["HTTP apex upgrades to HTTPS apex", `http://${APEX}/`, `https://${APEX}/`],
-    ["HTTP www upgrades to HTTPS www", `http://${WWW}/`, `https://${WWW}/`],
+    ["HTTP www redirects to HTTPS apex", `http://${WWW}/`, `https://${APEX}/`],
     ["HTTPS www redirects to HTTPS apex", `https://${WWW}/`, `https://${APEX}/`],
     [
       "HTTPS www preserves path and query on apex",
