@@ -2013,7 +2013,7 @@ body {
   gap: 0.625rem;
   max-width: 100%;
   margin: 0;
-  padding: 0.375rem 0.875rem 0.375rem 0.75rem;
+  padding: 0.375rem 0.875rem;
   border: 1px solid var(--line);
   border-radius: var(--radius-pill);
   background: var(--surface);
@@ -2027,39 +2027,10 @@ a.status-pill:focus-visible {
   outline-offset: 3px;
 }
 
-.status-pill [data-activity],
-.status-pill__text {
+.status-pill [data-activity] {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.status-pill__dot {
-  position: relative;
-  width: 8px;
-  height: 8px;
-  flex: none;
-  background: var(--accent);
-}
-
-.status-pill__dot::after {
-  position: absolute;
-  inset: 0;
-  background: var(--accent);
-  animation: pulse 2.4s cubic-bezier(0, 0.55, 0.45, 1) infinite;
-  content: "";
-}
-
-@keyframes pulse {
-  from {
-    opacity: 0.6;
-    transform: scale(1);
-  }
-
-  to {
-    opacity: 0;
-    transform: scale(3.2);
-  }
 }
 
 @keyframes rise {
@@ -2594,7 +2565,6 @@ a.status-pill:focus-visible {
 }
 
 .software-hero__title {
-  margin-top: clamp(1.25rem, 3vw, 2rem);
   margin-left: -0.02em;
   font-size: calc(var(--container) / 5.6);
 }
