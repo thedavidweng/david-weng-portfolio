@@ -18,7 +18,7 @@ const { locale } = Astro.props;
     <SectionHead index="02" title={getLocalizedText(servicesContent.title, locale)} id="services-title">
       {getLocalizedText(servicesContent.description, locale)}
     </SectionHead>
-    <div class="frame-grid" data-spotlight>
+    <div class="frame-grid">
       {servicesContent.items.map((service, index) => (
         <ServiceCard index={index} locale={locale} service={service} />
       ))}

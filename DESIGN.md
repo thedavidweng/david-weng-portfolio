@@ -32,7 +32,7 @@ A frame shows work; a pill is something you press. Do not mix them on one elemen
 | Poster title | `.poster` | Outfit 900, uppercase, `line-height: 0.84`. Size with `calc(var(--container) / N)` so the word fills the column. |
 | Status pill | `.status-pill` | Live text (latest GitHub push), no dot or animation. Homepage only; links to `/software/`. |
 | Section head | `SectionHead.astro` / `.section-head` | Red mono index `(NN)`, title, optional intro in the second column. |
-| Frame card | `.frame-card` inside `.frame-grid[data-spotlight]` | Square card with a pointer spotlight (`--mx`/`--my`, set by `initSpotlight()` in `src/scripts/ui.ts`) and a red corner bracket on hover. |
+| Frame card | `.frame-card` inside `.frame-grid` | Square card. Cards with a `.frame-card__link` (inside `[data-spotlight]`) get a pointer spotlight (`--mx`/`--my`, set by `initSpotlight()` in `src/scripts/ui.ts`), a lift and a red corner bracket on hover; cards that are not links stay still. |
 | Buttons | `.button`, `.button--signal`, `.button--small` | `--signal` is filled with ink and turns red on hover. Only one signal button per group. |
 | Screens | `.monitor`, `.terminal`, project covers | Always `color-scheme: dark`, in both themes. |
 

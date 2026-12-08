@@ -2358,18 +2358,18 @@ a.status-pill:focus-visible {
 }
 
 @media (hover: hover) {
-  .frame-card:hover {
+  .frame-card:has(.frame-card__link):hover {
     border-color: var(--line-strong);
     box-shadow: var(--shadow-2);
     transform: translateY(-2px);
   }
 
-  .frame-card:hover::before,
-  .frame-card:hover::after {
+  .frame-card:has(.frame-card__link):hover::before,
+  .frame-card:has(.frame-card__link):hover::after {
     opacity: 1;
   }
 
-  .frame-card:hover::after {
+  .frame-card:has(.frame-card__link):hover::after {
     transform: none;
   }
 }
