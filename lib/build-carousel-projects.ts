@@ -10,7 +10,6 @@ export function buildSoftwareSlide(): CarouselProjectItem {
   return {
     slug: "software",
     title: software.title,
-    code: software.code,
     posterWord: software.posterWord,
     category: software.category,
     year: "2026",
@@ -26,7 +25,6 @@ export function buildSoftwareSlide(): CarouselProjectItem {
 const CAROUSEL_FIELDS = [
   "slug",
   "title",
-  "code",
   "posterWord",
   "category",
   "year",

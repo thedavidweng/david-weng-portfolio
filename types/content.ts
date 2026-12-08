@@ -80,7 +80,6 @@ export type FilmDetails = {
 export type CarouselProjectItem = {
   slug: string;
   title: LocalizedText;
-  code: string;
   posterWord: string;
   category: LocalizedText;
   year: string;
