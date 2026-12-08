@@ -13,7 +13,7 @@ The site merges two earlier designs: the calm, readable software homepage and th
 - **Visual Tone:** Editorial and precise with moments of drama. Poster type carries the drama; everything around it stays calm so the poster reads.
 - **Palette:** Warm neutral black or off-white, near-black or near-white ink, one red. Grays sit between them for lines and secondary text.
 - **Typography & Scale:** One poster title per page (PORTFOLIO, SOFTWARE, 404, the contact title), sized to the column width. Everything else is set in Mona Sans at reading sizes.
-- **Motion:** Short, quiet transitions (`cubic-bezier(0.2, 0, 0, 1)`). The hero rises in once; the terminal caret blinks.
+- **Motion:** Short, quiet transitions (`cubic-bezier(0.2, 0, 0, 1)`). The hero rises in once.
 
 ## Shape Rules
 

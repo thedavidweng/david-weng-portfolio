@@ -2722,46 +2722,12 @@ figcaption.monitor__bar {
   }
 }
 
-.terminal__bar {
-  justify-content: flex-start;
-  color: var(--text-soft);
-}
-
-.terminal__prompt {
-  margin: 0;
-  padding: 1rem 1rem 0.75rem;
-  color: var(--text-soft);
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
-}
-
-.terminal__prompt b {
-  color: var(--accent);
-  font-weight: 500;
-}
-
-.terminal__caret {
-  display: inline-block;
-  width: 0.55em;
-  height: 1.1em;
-  margin-left: 0.3em;
-  background: var(--text);
-  vertical-align: -0.2em;
-  animation: blink 1.1s steps(1) infinite;
-}
-
-@keyframes blink {
-  50% {
-    opacity: 0;
-  }
-}
-
 .terminal__list {
   display: grid;
   grid-template-columns: 12rem minmax(0, 1fr) auto auto;
   column-gap: 1.5rem;
   margin: 0;
-  padding: 0 0 0.75rem;
+  padding: 0.75rem 0;
   list-style: none;
 }
 

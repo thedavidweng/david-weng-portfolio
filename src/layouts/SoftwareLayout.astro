@@ -136,8 +136,6 @@ const langClass = (language: string) => `lang lang--${language.toLowerCase()}`;
         <Container>
           <SectionHead index={copy.tools.kicker} title={t(copy.tools.title)} id="tools-title">{t(copy.tools.intro)}</SectionHead>
           <div class="terminal">
-            <div class="monitor__bar terminal__bar"><span class="monitor__rec" aria-hidden="true">TTY</span><span>~/tools</span></div>
-            <p class="terminal__prompt" aria-hidden="true"><b>$</b> ls<span class="terminal__caret"></span></p>
             <ul class="terminal__list">
               {softwareTools.map((tool) => (
                 <li data-repo={tool.repo}>
