@@ -18,6 +18,9 @@ updates:
     schedule:
       interval: "weekly"
     groups:
+      cloudflare-toolchain:
+        patterns: ["cf", "@cloudflare/vite-plugin"]
+        update-types: ["minor", "patch"]
       react:
         patterns:
           - "react"
