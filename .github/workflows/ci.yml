@@ -109,11 +109,16 @@ jobs:
         run: bun run knip --no-progress
 
   typecheck:
-    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    needs: build
+    if: always() && (github.event_name != 'pull_request' || !github.event.pull_request.draft)
     timeout-minutes: 10
     name: Typecheck
     runs-on: ubuntu-latest
     steps:
+      - name: Require a successful build
+        env:
+          BUILD_RESULT: ${{ needs.build.result }}
+        run: test "$BUILD_RESULT" = success
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -151,5 +156,8 @@ jobs:
         run: bun install --frozen-lockfile
       - name: Build and verify dist
         run: bun run build && bun run verify:dist
+      - name: Dry-run the Cloudflare build before bot merges
+        if: github.event_name == 'pull_request' && github.event.pull_request.user.login == 'dependabot[bot]'
+        run: bun run cf deploy --prebuilt --dry-run
       - name: Report dist asset weight
         run: du -sh dist && du -sh dist/*
