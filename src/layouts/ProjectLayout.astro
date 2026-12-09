@@ -73,7 +73,6 @@ const coverWidth = project.coverImage ? getImageWidth(project.coverImage) : unde
                 {getLocalizedText(projectDetailContent.backLabel, locale)}
               </a>
               <div class="project-hero__micro">
-                <span>[{project.code}]</span>
                 <span>[{getLocalizedText(project.category, locale)}]</span>
                 <span>[{project.year}]</span>
               </div>
@@ -119,7 +118,6 @@ const coverWidth = project.coverImage ? getImageWidth(project.coverImage) : unde
               ) : null}
               {isExternalHandoff && primaryExternalLink ? (
                 <aside class="project-handoff signal-panel">
-                  <p class="poster-section__eyebrow">{getLocalizedText(projectDetailContent.externalEyebrow, locale)}</p>
                   <h2 class="project-handoff__title">{getLocalizedText(project.duration, locale)}</h2>
                   <p class="project-handoff__copy">{getLocalizedText(projectDetailContent.externalHint, locale)}</p>
                   <div class="project-handoff__meta">
@@ -171,7 +169,6 @@ const coverWidth = project.coverImage ? getImageWidth(project.coverImage) : unde
           <Container>
             <div class="project-detail__grid">
               <div class="signal-panel">
-                <p class="poster-section__eyebrow">{getLocalizedText(projectDetailContent.highlightsEyebrow, locale)}</p>
                 <h2 class="project-detail__title">{getLocalizedText(projectDetailContent.highlightsTitle, locale)}</h2>
                 <ul class="project-detail__list">
                   {project.highlights[locale].map((highlight) => (

@@ -58,7 +58,6 @@ const posterWidth = filmHeroPoster?.width ?? (posterSrc ? getImageWidth(posterSr
     </div>
     <div class="project-film__credits-wrap">
       <section class="project-film__credits signal-panel">
-        <p class="poster-section__eyebrow">{getLocalizedText(project.projectType, locale)}</p>
         <h2 class="project-film__credits-title">{getLocalizedText(projectDetailContent.castAndCrewTitle, locale)}</h2>
         <div class="project-film__credits-groups">
           {film.credits.map((group) => (

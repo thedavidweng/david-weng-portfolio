@@ -6,14 +6,14 @@ The site merges two earlier designs: the calm, readable software homepage and th
 
 - **The room** (chrome, reading text, controls) comes from the software homepage: Mona Sans, generous spacing, a 80rem column, pill controls, a status pill, indexed section heads, soft surfaces, and a spotlight on hover.
 - **The screen** (what is being shown) comes from the portfolio: Outfit 900 uppercase poster titles, square frames, the horizontal project rail with full-bleed covers, mono indices, and the red corner bracket.
-- **Red is a signal, not a fill.** It marks the REC square in the header, section indices, the status dot, the corner bracket, hover states, and the second line of the contact title. Large red surfaces are not used.
+- **Red is a signal, not a fill.** It marks the REC square in the header, section indices, the corner bracket, hover states, and the second line of the contact title. Large red surfaces are not used.
 
 ## Aesthetic Direction
 
 - **Visual Tone:** Editorial and precise with moments of drama. Poster type carries the drama; everything around it stays calm so the poster reads.
 - **Palette:** Warm neutral black or off-white, near-black or near-white ink, one red. Grays sit between them for lines and secondary text.
 - **Typography & Scale:** One poster title per page (PORTFOLIO, SOFTWARE, 404, the contact title), sized to the column width. Everything else is set in Mona Sans at reading sizes.
-- **Motion:** Short, quiet transitions (`cubic-bezier(0.2, 0, 0, 1)`). The hero rises in once; the status dot pulses; the terminal caret blinks.
+- **Motion:** Short, quiet transitions (`cubic-bezier(0.2, 0, 0, 1)`). The hero rises in once.
 
 ## Shape Rules
 
@@ -21,7 +21,7 @@ The site merges two earlier designs: the calm, readable software homepage and th
 |---|---|
 | Frames: project covers, cards (`.frame-card`), monitor, terminal, media | Square (0 radius) |
 | Controls: buttons, filter chips, nav links, header controls, social links, status pill | Pill (`--radius-pill: 999px`) |
-| Signals: REC mark, status dot, legend swatches | Square |
+| Signals: REC mark, legend swatches | Square |
 
 A frame shows work; a pill is something you press. Do not mix them on one element.
 
@@ -30,9 +30,9 @@ A frame shows work; a pill is something you press. Do not mix them on one elemen
 | Component | Class | Notes |
 |---|---|---|
 | Poster title | `.poster` | Outfit 900, uppercase, `line-height: 0.84`. Size with `calc(var(--container) / N)` so the word fills the column. |
-| Status pill | `.status-pill` | Square red dot plus live text (latest GitHub push). Links to `/software/` on the homepage. |
+| Status pill | `.status-pill` | Live text (latest GitHub push), no dot or animation. Homepage only; links to `/software/`. |
 | Section head | `SectionHead.astro` / `.section-head` | Red mono index `(NN)`, title, optional intro in the second column. |
-| Frame card | `.frame-card` inside `.frame-grid[data-spotlight]` | Square card with a pointer spotlight (`--mx`/`--my`, set by `initSpotlight()` in `src/scripts/ui.ts`) and a red corner bracket on hover. |
+| Frame card | `.frame-card` inside `.frame-grid` | Square card. Cards with a `.frame-card__link` (inside `[data-spotlight]`) get a pointer spotlight (`--mx`/`--my`, set by `initSpotlight()` in `src/scripts/ui.ts`), a lift and a red corner bracket on hover; cards that are not links stay still. |
 | Buttons | `.button`, `.button--signal`, `.button--small` | `--signal` is filled with ink and turns red on hover. Only one signal button per group. |
 | Screens | `.monitor`, `.terminal`, project covers | Always `color-scheme: dark`, in both themes. |
 
@@ -107,5 +107,5 @@ All fonts are self-hosted as woff2 in `assets/fonts/`. CJK fonts are subsetted v
 - Tag and pill spam: tags belong in cards, not in headings
 - Indigo-to-violet gradients, pastel icon tiles
 - Serif-italic emphasis on single words
-- Glows around status dots; the dot pulses with opacity and scale only
+- Pulsing or glowing status dots on text that is not in flight
 - Oversized drop shadows

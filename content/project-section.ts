@@ -15,7 +15,6 @@ export const projectSectionContent = {
   nextButtonText: localized("Next", "下一组"),
   openItemLabel: localized("View project", "查看项目"),
   software: {
-    code: "[CODE-01]",
     posterWord: "CODE",
     title: localized("Open Source Software", "开源软件"),
     category: localized("Software", "软件"),

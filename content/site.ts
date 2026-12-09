@@ -113,8 +113,8 @@ export const aboutContent = {
 
 export const contactContent = {
   eyebrow: localized("03 / Contact", "03 / 联系"),
-  title: localized("Let's craft the", "创造"),
-  unseenLabel: localized("unseen.", "未见之物"),
+  title: localized("Work", "合作"),
+  titleAccent: localized("with me", "联系"),
   lead: localized(
     "Open to freelance editing, campaign work, event recaps, and creative collaborations.",
     "接受自由剪辑、宣传活动、活动回顾与创意合作。"

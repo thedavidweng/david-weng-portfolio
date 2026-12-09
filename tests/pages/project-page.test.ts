@@ -18,7 +18,7 @@ test("renders localized chinese project detail content and language switch", asy
   expect(page.getByRole("heading", { name: /^信途$/i })).toBeInTheDocument();
   expect(page.getByRole("link", { name: "EN" })).toHaveAttribute("href", "/projects/fraud");
   expect(page.getByRole("link", { name: /返回项目列表/i })).toHaveAttribute("href", "/zh/#projects");
-  expect(page.queryByRole("heading", { name: /项目价值/i })).not.toBeInTheDocument();
+  expect(page.queryByRole("heading", { name: /^亮点$/i })).not.toBeInTheDocument();
   expect(page.queryByRole("heading", { name: /档案墙/i })).not.toBeInTheDocument();
   expect(page.queryByRole("heading", { name: /混合媒介结构/i })).not.toBeInTheDocument();
   expect(page.getByRole("heading", { name: /演职人员/i })).toBeInTheDocument();
@@ -47,7 +47,7 @@ test("renders dedicated film pages with full posters, linked credits, and horizo
   expect(thePills.page.getByRole("heading", { name: /^Stills$/i })).toBeInTheDocument();
   expect(thePills.page.getByRole("heading", { name: /^Posters$/i })).toBeInTheDocument();
   expect(thePills.page.queryByTitle(/The Pills/i)).not.toBeInTheDocument();
-  expect(thePills.page.queryByRole("heading", { name: /Why it matters/i })).not.toBeInTheDocument();
+  expect(thePills.page.queryByRole("heading", { name: /^Highlights$/i })).not.toBeInTheDocument();
   expect(thePills.page.queryByRole("heading", { name: /^Archives$/i })).not.toBeInTheDocument();
   expect(thePills.doc.querySelector(".project-film__stills-rail")).toBeTruthy();
   expect(thePills.page.getByRole("button", { name: /Preview The Pills still 01/i })).toBeInTheDocument();
@@ -106,7 +106,7 @@ test("renders linked rich-text summary on the chinese gourd detail page", async 
 test("renders non-YouTube film projects as release-info pages without generic case-study blocks", async () => {
   const { doc, page } = await renderProjectPage("fraud", "en");
 
-  expect(page.queryByRole("heading", { name: /Why it matters/i })).not.toBeInTheDocument();
+  expect(page.queryByRole("heading", { name: /^Highlights$/i })).not.toBeInTheDocument();
   expect(page.queryByRole("heading", { name: /^Archives$/i })).not.toBeInTheDocument();
   expect(page.queryByTitle(/FRAÜD/i)).not.toBeInTheDocument();
   expect(page.getByRole("heading", { name: /^Cast and Crew$/i })).toBeInTheDocument();
@@ -138,7 +138,7 @@ test("renders archive-backed BC + AI Ecosystem media with event photo credit", a
   expect(page.getByRole("img", { name: /January meetup photo/i })).toBeInTheDocument();
   expect(doc.querySelector(".project-media__wall")).toBeTruthy();
   expect(doc.querySelector(".react-photo-album--rows")).toBeTruthy();
-  expect(page.queryByRole("heading", { name: /Why it matters/i })).not.toBeInTheDocument();
+  expect(page.queryByRole("heading", { name: /^Highlights$/i })).not.toBeInTheDocument();
   expect(page.getByRole("heading", { name: /^Archives$/i })).toBeInTheDocument();
   expect(page.queryByText(/The archive is prepared to hold square social assets/i)).not.toBeInTheDocument();
   expect(doc.querySelectorAll(".project-media__wall-overlay").length).toBeGreaterThan(0);
@@ -171,7 +171,7 @@ test("renders Beaty archive with a static works wall above a separate video sect
   expect(watchLinks).toHaveLength(4);
   expect(doc.querySelectorAll(".project-media__video-card .project-media__badge").length).toBe(0);
   expect(watchLinks[0]).toHaveAttribute("href", "https://youtu.be/HaaFUnupWOM");
-  expect(page.queryByRole("heading", { name: /Why it matters/i })).not.toBeInTheDocument();
+  expect(page.queryByRole("heading", { name: /^Highlights$/i })).not.toBeInTheDocument();
 });
 
 test("renders commissioned and personal video archives as video-card collections", async () => {

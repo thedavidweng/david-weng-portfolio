@@ -343,7 +343,6 @@ function ProjectCard({
       </div>
       <div className="project-card__content">
         <div className="project-card__meta">
-          <span>{project.code}</span>
           <span>
             {getLocalizedText(project.category, locale)}
           </span>

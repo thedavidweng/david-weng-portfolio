@@ -57,10 +57,6 @@ const langClass = (language: string) => `lang lang--${language.toLowerCase()}`;
     >
       <section class="software-hero" id="top" aria-labelledby="software-title">
         <Container>
-          <p class="status-pill">
-            <span class="status-pill__dot" aria-hidden="true"></span>
-            <span class="status-pill__text">{t(copy.eyebrow)}</span>
-          </p>
           <h1 class="poster software-hero__title" id="software-title">{t(copy.title)}</h1>
           <p class="software-hero__lede">{t(copy.lede)}</p>
           <div class="pill-row">
@@ -78,7 +74,6 @@ const langClass = (language: string) => `lang lang--${language.toLowerCase()}`;
           </dl>
           <figure class="monitor js-only">
             <div class="monitor__bar">
-              <span class="monitor__rec" aria-hidden="true">REC</span>
               <span class="monitor__title">{t(copy.stems.title)}</span>
               <span class="monitor__time" id="timecode" aria-hidden="true">00:00 / 03:32</span>
             </div>
@@ -140,8 +135,6 @@ const langClass = (language: string) => `lang lang--${language.toLowerCase()}`;
         <Container>
           <SectionHead index={copy.tools.kicker} title={t(copy.tools.title)} id="tools-title">{t(copy.tools.intro)}</SectionHead>
           <div class="terminal">
-            <div class="monitor__bar terminal__bar"><span class="monitor__rec" aria-hidden="true">TTY</span><span>~/tools</span></div>
-            <p class="terminal__prompt" aria-hidden="true"><b>$</b> ls<span class="terminal__caret"></span></p>
             <ul class="terminal__list">
               {softwareTools.map((tool) => (
                 <li data-repo={tool.repo}>
