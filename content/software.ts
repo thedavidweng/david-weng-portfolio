@@ -240,6 +240,14 @@ export const softwareTools: SoftwareTool[] = [
       "Qualtrics from the command line, plus an offline compiler that turns Markdown into surveys.",
       "在命令行使用 Qualtrics，并附带把 Markdown 离线编译为问卷的工具。"
     )
+  },
+  {
+    repo: "beli-cli",
+    stars: 0,
+    description: localized(
+      "Search, rank, and manage Beli lists from the command line, and export your reviews and photos.",
+      "在命令行搜索、排名并管理 Beli 列表，并导出你的点评与照片。"
+    )
   }
 ];
 
