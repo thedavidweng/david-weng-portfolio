@@ -135,15 +135,17 @@ export function ArchiveMediaWall({
 
   const staticModel = useMemo(
     () =>
-      computeRowsLayout(
-        photos,
-        STATIC_ALBUM_SPACING,
-        STATIC_ALBUM_PADDING,
-        STATIC_ALBUM_CONTAINER_WIDTH,
-        STATIC_ALBUM_ROW_HEIGHT,
-        STATIC_ALBUM_MIN_PHOTOS,
-      ),
-    [photos],
+      supportsResponsiveAlbum
+        ? null
+        : computeRowsLayout(
+            photos,
+            STATIC_ALBUM_SPACING,
+            STATIC_ALBUM_PADDING,
+            STATIC_ALBUM_CONTAINER_WIDTH,
+            STATIC_ALBUM_ROW_HEIGHT,
+            STATIC_ALBUM_MIN_PHOTOS,
+          ),
+    [photos, supportsResponsiveAlbum],
   );
 
   const sharedAlbumProps = useMemo(

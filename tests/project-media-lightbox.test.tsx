@@ -42,7 +42,7 @@ test("renders nothing when the active index is null", () => {
   expect(container).toBeEmptyDOMElement();
 });
 
-test("opens a YARL lightbox with the active slide image", () => {
+test("opens a YARL lightbox with the active slide image", async () => {
   render(
     <ProjectMediaLightbox
       {...lightboxProps}
@@ -52,7 +52,7 @@ test("opens a YARL lightbox with the active slide image", () => {
     />
   );
 
-  const lightbox = screen.getByRole("dialog", { name: /image preview/i });
+  const lightbox = await screen.findByRole("dialog", { name: /image preview/i });
   expect(lightbox).toHaveClass("project-media__lightbox");
   expect(lightbox.querySelector(".yarl__slide:not([inert]) img")).toHaveAttribute("alt", "Still 01");
 });
@@ -69,6 +69,7 @@ test("closes when the slide backdrop is clicked", async () => {
     />
   );
 
+  await screen.findByRole("dialog", { name: /image preview/i });
   const slideBackdrop = document.querySelector(".yarl__slide:not([inert])");
 
   expect(slideBackdrop).toBeTruthy();
@@ -92,6 +93,7 @@ test("closes from the custom close button", async () => {
     />
   );
 
+  await screen.findByRole("dialog", { name: /image preview/i });
   await user.click(screen.getByRole("button", { name: /close preview/i }));
   expect(onClose).toHaveBeenCalledTimes(1);
 });
@@ -113,6 +115,7 @@ test("reports carousel navigation through onIndexChange", async () => {
     />
   );
 
+  await screen.findByRole("dialog", { name: /image preview/i });
   await user.click(screen.getByRole("button", { name: /next image/i }));
   expect(onIndexChange).toHaveBeenLastCalledWith(1);
   rerender(
@@ -166,7 +169,7 @@ test("reports carousel navigation through onIndexChange", async () => {
   expect(screen.getByRole("button", { name: /previous image/i })).toBeDisabled();
 });
 
-test("localizes navigation labels for non-English locales", () => {
+test("localizes navigation labels for non-English locales", async () => {
   render(
     <ProjectMediaLightbox
       {...lightboxProps}
@@ -177,6 +180,6 @@ test("localizes navigation labels for non-English locales", () => {
     />
   );
 
-  expect(screen.getByRole("button", { name: /下一张/i })).toBeInTheDocument();
+  expect(await screen.findByRole("button", { name: /下一张/i })).toBeInTheDocument();
   expect(screen.getByRole("button", { name: /上一张/i })).toBeInTheDocument();
 });

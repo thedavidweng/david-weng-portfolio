@@ -53,7 +53,7 @@ test("archive media wall renders credit, YouTube, and generic overlay links", as
 
   await user.click(screen.getByRole("button", { name: /Preview April meetup slides/i }));
 
-  const lightbox = screen.getByRole("dialog", { name: /image preview/i });
+  const lightbox = await screen.findByRole("dialog", { name: /image preview/i });
   expect(lightbox).toHaveClass("project-media__lightbox");
   expect(within(lightbox).getByRole("img", { name: /April meetup slides/i })).toBeInTheDocument();
 });

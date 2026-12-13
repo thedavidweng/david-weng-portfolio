@@ -76,8 +76,10 @@ test("draws, animates, scrubs, and pauses the stems timeline", () => {
   runFrame(0);
   setVisible(true);
   runFrame(1000);
+  context.fill.mockClear();
   runFrame(13000);
   expect(timecode).toHaveTextContent("03:06 / 03:32");
+  expect(context.fill.mock.calls.length).toBeLessThan(25);
 
   pointer("pointermove", 16);
   runFrame(14000);

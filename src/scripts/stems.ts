@@ -37,6 +37,7 @@ export function initStems() {
   let rest = "";
   let head = 0.38;
   let scrub: number | null = null;
+  let canvasLeft = 0;
   let visible = false;
   let raf = 0;
   let last = 0;
@@ -48,7 +49,9 @@ export function initStems() {
 
   function resize() {
     const ratio = Math.min(devicePixelRatio || 1, 2);
-    ({ width, height } = canvas!.getBoundingClientRect());
+    const rect = canvas!.getBoundingClientRect();
+    ({ width, height } = rect);
+    canvasLeft = rect.left;
     canvas!.width = Math.round(width * ratio);
     canvas!.height = Math.round(height * ratio);
     context!.setTransform(ratio, 0, 0, ratio, 0, 0);
@@ -66,21 +69,58 @@ export function initStems() {
     const rowHeight = (height - padY * 2) / bars.length;
     const position = scrub ?? head;
     const playhead = padX + position * bars[0].length * step;
+    const individualDistance = 15;
+    const barHeight = (level: number, k: number, s: number, near: number, played: boolean) => {
+      const wobble = played && !reducedMotion.matches ? 1 + 0.18 * near * Math.sin(now / 90 + k * 0.7 + s) : 1;
+      return Math.max(1.5, level * rowHeight * 0.42 * wobble);
+    };
+
+    context!.fillStyle = rest;
+    context!.globalAlpha = 1;
+    context!.beginPath();
     bars.forEach((row, s) => {
       const middle = padY + rowHeight * (s + 0.5);
       row.forEach((level, k) => {
         const x = padX + k * step;
-        const played = x < playhead;
-        const near = Math.max(0, 1 - Math.abs(x - playhead) / 60);
-        const wobble = played && !reducedMotion.matches ? 1 + 0.18 * near * Math.sin(now / 90 + k * 0.7 + s) : 1;
-        const half = Math.max(1.5, level * rowHeight * 0.42 * wobble);
-        context!.fillStyle = played ? colors[s] : rest;
-        context!.globalAlpha = played ? 0.55 + 0.45 * Math.max(near, 0.6) : 1;
+        if (x < playhead) return;
+        const half = barHeight(level, k, s, 0, false);
+        context!.rect(x, middle - half, bar, half * 2);
+      });
+    });
+    context!.fill();
+
+    bars.forEach((row, s) => {
+      const middle = padY + rowHeight * (s + 0.5);
+      context!.fillStyle = colors[s];
+      context!.globalAlpha = 0.82;
+      context!.beginPath();
+      row.forEach((level, k) => {
+        const x = padX + k * step;
+        const distance = playhead - x;
+        if (distance <= 0 || distance < individualDistance) return;
+        const near = Math.max(0, 1 - distance / 60);
+        const half = barHeight(level, k, s, near, true);
+        context!.rect(x, middle - half, bar, half * 2);
+      });
+      context!.fill();
+    });
+
+    bars.forEach((row, s) => {
+      const middle = padY + rowHeight * (s + 0.5);
+      row.forEach((level, k) => {
+        const x = padX + k * step;
+        const distance = playhead - x;
+        if (distance <= 0 || distance >= individualDistance) return;
+        const near = 1 - distance / 60;
+        const half = barHeight(level, k, s, near, true);
+        context!.fillStyle = colors[s];
+        context!.globalAlpha = 0.55 + 0.45 * near;
         context!.beginPath();
         context!.rect(x, middle - half, bar, half * 2);
         context!.fill();
       });
     });
+
     context!.globalAlpha = 1;
     context!.fillStyle = colors[0];
     context!.fillRect(playhead - 0.5, 6, 1, height - 12);
@@ -105,8 +145,7 @@ export function initStems() {
 
   function seek(event: PointerEvent) {
     if (!bars.length) return;
-    const rect = canvas!.getBoundingClientRect();
-    scrub = Math.min(1, Math.max(0, (event.clientX - rect.left - padX) / (bars[0].length * step)));
+    scrub = Math.min(1, Math.max(0, (event.clientX - canvasLeft - padX) / (bars[0].length * step)));
     play();
   }
 
