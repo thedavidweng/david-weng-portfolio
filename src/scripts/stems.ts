@@ -161,6 +161,7 @@ export function initStems() {
     play();
   }).observe(canvas);
   new ResizeObserver(resize).observe(canvas);
+  addEventListener("resize", resize);
   document.addEventListener("visibilitychange", play);
   reducedMotion.addEventListener("change", play);
   addEventListener("themechange", () => {
