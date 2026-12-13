@@ -5,9 +5,8 @@ import { repoUrl, resumeHref, softwarePageContent, softwareProjects, softwareToo
 import { getLocaleHomePath, getLocalizedText, getLocalizedValue, getProjectPath, getSoftwarePath, toLocalePath } from "@/lib/i18n";
 import { orderProjectsByCategory } from "@/lib/project-carousel";
 import type { PaletteData, PaletteEntry } from "@/lib/palette-search";
+import { getHostname } from "@/lib/url";
 import type { Locale } from "@/types/content";
-
-const host = (href: string) => new URL(href).host.replace(/^www\./, "");
 
 export function resolveNavHref(href: string, locale: Locale): string {
   if (href.startsWith("http")) return href;
@@ -24,7 +23,7 @@ export function buildPaletteData(locale: Locale, pathname: string): PaletteData 
   const sections: PaletteEntry[] = navigationItems.map((item) => ({
     group: t(groups.sections),
     title: t(item.label),
-    hint: item.href.startsWith("http") ? host(item.href) : item.href,
+    hint: item.href.startsWith("http") ? getHostname(item.href) : item.href,
     href: resolveNavHref(item.href, locale)
   }));
 
@@ -59,8 +58,8 @@ export function buildPaletteData(locale: Locale, pathname: string): PaletteData 
       hint: getSoftwarePath(locale),
       href: getSoftwarePath(locale)
     },
-    { group: t(groups.links), title: t(softwarePageContent.resumeLabel), hint: host(resumeHref), href: resumeHref },
-    { group: t(groups.links), title: t(navigationItems[4].label), hint: host(blogUrl), href: blogUrl },
+    { group: t(groups.links), title: t(softwarePageContent.resumeLabel), hint: getHostname(resumeHref), href: resumeHref },
+    { group: t(groups.links), title: t(navigationItems[4].label), hint: getHostname(blogUrl), href: blogUrl },
     {
       group: t(groups.links),
       title: t(actions.language),
@@ -72,7 +71,7 @@ export function buildPaletteData(locale: Locale, pathname: string): PaletteData 
   const social: PaletteEntry[] = contactContent.socials.map((item) => ({
     group: t(groups.social),
     title: item.label,
-    hint: host(item.href),
+    hint: getHostname(item.href),
     href: item.href
   }));
 

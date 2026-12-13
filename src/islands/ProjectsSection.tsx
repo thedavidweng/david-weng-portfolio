@@ -1,15 +1,6 @@
-import {
-  StrictMode,
-  useCallback,
-  useEffect,
-  useEffectEvent,
-  useLayoutEffect,
-  useMemo,
-  useRef,
-  useState,
-  type Ref,
-} from "react";
+import { StrictMode, useMemo, type Ref } from "react";
 import { PortfolioImage } from "@/src/islands/_shared/PortfolioImage";
+import { useCarouselReel } from "@/src/islands/_shared/useCarouselReel";
 import { projectSectionContent } from "@/content/project-section";
 import { getLocalizedText, getProjectPath } from "@/lib/i18n";
 import {
@@ -37,20 +28,13 @@ export function ProjectsSection({ locale, projects }: ProjectsSectionProps) {
     () => categoryGroups.map((group) => ({ id: group.id, label: group.label })),
     [categoryGroups],
   );
-  const categoryKey = categories.map((category) => category.id).join("|");
-  const viewportRef = useRef<HTMLDivElement | null>(null);
-  const slideRefs = useRef<Array<HTMLAnchorElement | null>>([]);
-  const slideOffsetsRef = useRef<number[]>([]);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [prevCategoryKey, setPrevCategoryKey] = useState(categoryKey);
-
-  if (categoryKey !== prevCategoryKey) {
-    setPrevCategoryKey(categoryKey);
-
-    if (activeIndex !== 0) {
-      setActiveIndex(0);
-    }
-  }
+  const {
+    viewportRef,
+    slideRefs,
+    activeIndex,
+    scrollReel,
+    scrollToCategory,
+  } = useCarouselReel(categoryGroups, orderedProjects.length);
 
   const activeCategory = useMemo(
     () =>
@@ -61,144 +45,6 @@ export function ProjectsSection({ locale, projects }: ProjectsSectionProps) {
   );
   const canScrollPrev = activeIndex > 0;
   const canScrollNext = activeIndex < orderedProjects.length - 1;
-
-  const syncScrollState = useCallback(() => {
-    const viewport = viewportRef.current;
-    const slideOffsets = slideOffsetsRef.current;
-
-    if (!viewport || slideOffsets.length === 0) {
-      return;
-    }
-
-    const scrollLeft = viewport.scrollLeft;
-    let closestIndex = 0;
-    let closestDistance = Number.POSITIVE_INFINITY;
-
-    slideOffsets.forEach((offsetLeft, index) => {
-      const distance = Math.abs(offsetLeft - scrollLeft);
-
-      if (distance < closestDistance) {
-        closestDistance = distance;
-        closestIndex = index;
-      }
-    });
-
-    setActiveIndex((currentIndex) =>
-      currentIndex === closestIndex ? currentIndex : closestIndex,
-    );
-  }, []);
-
-  const scheduleScrollSyncRef = useRef<() => void>(() => {});
-
-  const measureSlideOffsets = useCallback(() => {
-    slideRefs.current = slideRefs.current.slice(0, orderedProjects.length);
-    slideOffsetsRef.current = slideRefs.current.map(
-      (slide) => slide?.offsetLeft ?? 0,
-    );
-  }, [orderedProjects.length]);
-
-  const scrollToIndex = useCallback(
-    (index: number, behavior: ScrollBehavior = "smooth") => {
-      const viewport = viewportRef.current;
-      const clampedIndex = Math.max(
-        0,
-        Math.min(index, orderedProjects.length - 1),
-      );
-      const slide = slideRefs.current[clampedIndex];
-      const targetOffset =
-        slideOffsetsRef.current[clampedIndex] ?? slide?.offsetLeft ?? 0;
-
-      if (!viewport || !slide) {
-        return;
-      }
-
-      setActiveIndex(clampedIndex);
-
-      if (typeof viewport.scrollTo === "function") {
-        viewport.scrollTo({ left: targetOffset, behavior });
-      } else {
-        viewport.scrollLeft = targetOffset;
-      }
-
-      scheduleScrollSyncRef.current();
-    },
-    [orderedProjects.length],
-  );
-
-  const prevMeasuredCategoryKeyRef = useRef(categoryKey);
-
-  useLayoutEffect(() => {
-    measureSlideOffsets();
-    const viewport = viewportRef.current;
-
-    if (prevMeasuredCategoryKeyRef.current !== categoryKey) {
-      prevMeasuredCategoryKeyRef.current = categoryKey;
-
-      if (viewport) {
-        viewport.scrollLeft = 0;
-      }
-    }
-  }, [categoryKey, measureSlideOffsets]);
-
-  const measureOnResize = useEffectEvent(measureSlideOffsets);
-
-  useEffect(() => {
-    const viewport = viewportRef.current;
-
-    if (!viewport) {
-      return;
-    }
-
-    let pendingFrame: number | null = null;
-
-    const scheduleScrollSync = () => {
-      if (pendingFrame !== null) {
-        return;
-      }
-
-      pendingFrame = window.requestAnimationFrame(() => {
-        pendingFrame = null;
-        syncScrollState();
-      });
-    };
-
-    scheduleScrollSyncRef.current = scheduleScrollSync;
-
-    const handleScroll = () => scheduleScrollSync();
-    const handleResize = () => {
-      measureOnResize();
-      scheduleScrollSync();
-    };
-
-    viewport.addEventListener("scroll", handleScroll, { passive: true });
-    window.addEventListener("resize", handleResize);
-
-    return () => {
-      viewport.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("resize", handleResize);
-
-      if (pendingFrame !== null) {
-        window.cancelAnimationFrame(pendingFrame);
-      }
-    };
-  }, [syncScrollState]);
-
-  function scrollReel(direction: "next" | "previous") {
-    const delta = direction === "next" ? 1 : -1;
-    scrollToIndex(activeIndex + delta);
-  }
-
-  function scrollToCategory(categoryId: string) {
-    const nextCategory = categoryGroups.find(
-      (group) => group.id === categoryId,
-    );
-
-    if (!nextCategory) {
-      return;
-    }
-
-    scrollToIndex(nextCategory.startIndex);
-  }
 
   return (
     <StrictMode>
