@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { closeSync, openSync, readFileSync, readSync } from "node:fs";
 import { imageSize } from "image-size";
 import { join } from "node:path";
 
@@ -17,8 +17,20 @@ export function getImageWidth(publicPath: string): number | undefined {
 
   try {
     const filePath = join(PUBLIC_DIR, publicPath);
-    const buffer = readFileSync(filePath);
-    const width = imageSize(buffer).width;
+    const descriptor = openSync(filePath, "r");
+    const buffer = Buffer.alloc(64 * 1024);
+    let bytesRead: number;
+    try {
+      bytesRead = readSync(descriptor, buffer, 0, buffer.length, 0);
+    } finally {
+      closeSync(descriptor);
+    }
+    let width: number;
+    try {
+      width = imageSize(buffer.subarray(0, bytesRead)).width;
+    } catch {
+      width = imageSize(readFileSync(filePath)).width;
+    }
     cache.set(publicPath, width);
     return width;
   } catch {

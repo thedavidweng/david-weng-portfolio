@@ -1,9 +1,10 @@
-import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
+import { mkdtempSync, mkdirSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createEmptyArchiveCollection } from "@/content/archives/_shared";
 import { localized } from "@/lib/i18n";
 import { scanArchiveItemsFromDirectory } from "@/lib/archive-server";
+import sharp from "sharp";
 
 test("auto-discovers new archive images from directory structure and merges metadata overrides", () => {
   const root = mkdtempSync(join(tmpdir(), "archive-scan-"));
@@ -45,4 +46,26 @@ test("auto-discovers new archive images from directory structure and merges meta
     width: 1920,
     height: 1080
   });
+});
+
+test("re-reads archive dimensions when an image changes", async () => {
+  const root = mkdtempSync(join(tmpdir(), "archive-scan-"));
+  const filePath = join(root, "covers", "changing.png");
+  mkdirSync(join(root, "covers"), { recursive: true });
+
+  const writePng = async (width: number, height: number, timestamp: number) => {
+    const png = await sharp({
+      create: { width, height, channels: 3, background: "#fff" }
+    }).png().toBuffer();
+    writeFileSync(filePath, png);
+    utimesSync(filePath, new Date(timestamp), new Date(timestamp));
+  };
+
+  await writePng(2, 3, 1_000);
+  let item = scanArchiveItemsFromDirectory(root, createEmptyArchiveCollection("bc-ai-ecosystem", "Test Archive", "测试档案"))[0];
+  expect(item).toMatchObject({ width: 2, height: 3 });
+
+  await writePng(5, 7, 2_000);
+  item = scanArchiveItemsFromDirectory(root, createEmptyArchiveCollection("bc-ai-ecosystem", "Test Archive", "测试档案"))[0];
+  expect(item).toMatchObject({ width: 5, height: 7 });
 });

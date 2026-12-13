@@ -1,4 +1,5 @@
-import { readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { isMainThread, parentPort, Worker, workerData } from "node:worker_threads";
 import { join, relative } from "node:path";
 import subsetFont from "subset-font";
 
@@ -20,64 +21,54 @@ const BASE_CHARS =
   " .,;:!?\"'()[]{}<>/@#%&*+-=_~`|\\" +
   "·—…、。，；：？！「」『』（）【】《》〈〉“”‘’";
 
-function walk(dir, files = []) {
-  for (const entry of readdirSync(dir)) {
-    const path = join(dir, entry);
-    const stats = statSync(path);
-
-    if (stats.isDirectory()) {
-      if (entry === "node_modules" || entry === "dist" || entry === ".git") {
-        continue;
-      }
-      walk(path, files);
-      continue;
-    }
-
-    const ext = entry.slice(entry.lastIndexOf("."));
-    if (SCAN_EXTENSIONS.has(ext)) {
-      files.push(path);
-    }
-  }
-
-  return files;
-}
-
 function collectText() {
   const chars = new Set(BASE_CHARS.split(""));
 
   for (const dir of SCAN_DIRS) {
     const absoluteDir = join(ROOT, dir);
+    let entries;
     try {
-      statSync(absoluteDir);
+      entries = readdirSync(absoluteDir, { recursive: true, withFileTypes: true });
     } catch {
       continue;
     }
 
-    for (const file of walk(absoluteDir)) {
-      const source = readFileSync(file, "utf8");
-      for (const match of source.matchAll(CJK_RE)) {
-        chars.add(match[0]);
-      }
+    for (const entry of entries) {
+      if (!entry.isFile() || !SCAN_EXTENSIONS.has(entry.name.slice(entry.name.lastIndexOf(".")))) continue;
+      if (relative(absoluteDir, entry.parentPath).split(/[\\/]/).some((part) => ["node_modules", "dist", ".git"].includes(part))) continue;
+      const source = readFileSync(join(entry.parentPath, entry.name), "utf8");
+      for (const match of source.matchAll(CJK_RE)) chars.add(match[0]);
     }
   }
 
   return [...chars].join("");
 }
 
-async function subsetFonts(text) {
-  for (const name of NOTO_FONTS) {
-    const inputPath = join(FULL_DIR, name);
-    const outputPath = join(OUTPUT_DIR, name);
-    const input = readFileSync(inputPath);
-    const output = await subsetFont(input, text, { targetFormat: "woff2" });
-
-    writeFileSync(outputPath, output);
-    console.log(
-      `  ${relative(ROOT, outputPath)}  ${(input.length / 1024).toFixed(0)}KB → ${(output.length / 1024).toFixed(0)}KB  (${text.length} code points)`,
-    );
-  }
+async function subsetFontFile(name, text) {
+  const inputPath = join(FULL_DIR, name);
+  const outputPath = join(OUTPUT_DIR, name);
+  const input = readFileSync(inputPath);
+  const output = await subsetFont(input, text, { targetFormat: "woff2" });
+  if (!existsSync(outputPath) || Buffer.compare(output, readFileSync(outputPath)) !== 0) writeFileSync(outputPath, output);
+  return `  ${relative(ROOT, outputPath)}  ${(input.length / 1024).toFixed(0)}KB → ${(output.length / 1024).toFixed(0)}KB  (${text.length} code points)`;
 }
 
-const text = collectText();
-console.log(`Subsetting Noto Sans SC using ${text.length} code points from ${SCAN_DIRS.join(", ")}`);
-await subsetFonts(text);
+async function subsetFontInWorker(name, text) {
+  return new Promise((resolve, reject) => {
+    const worker = new Worker(new URL(import.meta.url), { workerData: { name, text } });
+    worker.on("message", (message) => (message.error ? reject(new Error(message.error)) : resolve(message.output)));
+    worker.on("error", reject);
+  });
+}
+
+if (!isMainThread) {
+  subsetFontFile(workerData.name, workerData.text).then(
+    (output) => parentPort.postMessage({ output }, []),
+    (error) => parentPort.postMessage({ error: error?.message ?? String(error) }, []),
+  );
+} else {
+  const text = collectText();
+  console.log(`Subsetting Noto Sans SC using ${text.length} code points from ${SCAN_DIRS.join(", ")}`);
+  const messages = await Promise.all(NOTO_FONTS.map((name) => subsetFontInWorker(name, text)));
+  messages.forEach((message) => console.log(message));
+}
