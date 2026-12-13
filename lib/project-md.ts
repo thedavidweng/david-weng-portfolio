@@ -1,10 +1,8 @@
 import type { Locale, ProjectItem } from "@/types/content";
 import { SITE_URL } from "@/lib/site-config";
-import { getLocalizedText } from "@/lib/i18n";
+import { getLocalizedText, getProjectPath } from "@/lib/i18n";
 
 export function generateProjectMd(project: ProjectItem, locale: Locale): string {
-  const path = locale === "en" ? `/projects/${project.slug}` : `/zh/projects/${project.slug}`;
-
   return `# ${getLocalizedText(project.title, locale)}
 
 **Category**: ${getLocalizedText(project.category, locale)}
@@ -20,6 +18,6 @@ ${project.highlights[locale].map((h) => `- ${h}`).join("\n")}
 
 ---
 
-[View full project](${SITE_URL}${path})
+[View full project](${SITE_URL}${getProjectPath(locale, project.slug)})
 `;
 }

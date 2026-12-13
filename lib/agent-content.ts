@@ -11,7 +11,7 @@ import {
 import { projects } from "@/content/projects";
 import { contributionUrl, contributions, repoUrl, softwareProjects, softwareTools } from "@/content/software";
 import { AGENT_ENDPOINTS, SITE_URL } from "@/lib/site-config";
-import { getLocalizedText, getLocalizedValue, getSoftwarePath } from "@/lib/i18n";
+import { getLocalizedText, getLocalizedValue, getProjectPath, getSoftwarePath } from "@/lib/i18n";
 
 function buildSoftwareData(locale: Locale) {
   return {
@@ -76,7 +76,7 @@ ${getLocalizedText(s.description, locale)}`
 export function formatProjects(locale: Locale): string {
   return projects
     .map(
-      (p) => `- **[${p.code} ${getLocalizedText(p.title, locale)}](${SITE_URL}/projects/${p.slug})** (${p.year})
+      (p) => `- **[${p.code} ${getLocalizedText(p.title, locale)}](${SITE_URL}${getProjectPath(locale, p.slug)})** (${p.year})
   - Category: ${getLocalizedText(p.category, locale)}
   - Type: ${getLocalizedText(p.projectType, locale)}
   - Roles: ${getLocalizedValue(p.roles, locale).join(", ")}
@@ -123,7 +123,7 @@ export function buildAgentData(locale: Locale) {
       type: getLocalizedText(p.projectType, locale),
       roles: getLocalizedValue(p.roles, locale),
       summary: getLocalizedText(p.summary, locale),
-      url: `${SITE_URL}/projects/${p.slug}`
+      url: `${SITE_URL}${getProjectPath(locale, p.slug)}`
     })),
     software: buildSoftwareData(locale),
     navigation: navigationItems.map((item) => ({

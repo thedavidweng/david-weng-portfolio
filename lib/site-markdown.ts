@@ -29,6 +29,24 @@ function formatNavigation(locale: Locale): string {
     .join("\n");
 }
 
+function buildSections(locale: Locale): Array<[string, string]> {
+  return [
+    ["Services", formatServices(locale)],
+    ["Projects", formatProjects(locale)],
+    ["Software", formatSoftware(locale)],
+    ["About", formatAbout(locale)],
+    ["Contact", formatContact()],
+    ["Site Navigation", formatNavigation(locale)],
+    ["Agent Endpoints", formatEndpoints("linked")]
+  ];
+}
+
+function assembleSections(locale: Locale, separator: string): string {
+  return buildSections(locale)
+    .map(([title, body]) => `## ${title}\n\n${body}`)
+    .join(separator);
+}
+
 export function generateIndexMd(locale: Locale): string {
   return `# ${siteIdentity.name}: ${siteIdentity.roles[locale].join(", ")}
 
@@ -36,33 +54,7 @@ ${heroContent.kicker[locale]}
 
 ${heroContent.support[locale]}
 
-## Services
-
-${formatServices(locale)}
-
-## Projects
-
-${formatProjects(locale)}
-
-## Software
-
-${formatSoftware(locale)}
-
-## About
-
-${formatAbout(locale)}
-
-## Contact
-
-${formatContact()}
-
-## Site Navigation
-
-${formatNavigation(locale)}
-
-## Agent Endpoints
-
-${formatEndpoints("linked")}
+${assembleSections(locale, "\n\n")}
 
 ---
 
@@ -88,45 +80,7 @@ Last updated: ${new Date().toISOString().split("T")[0]}
 
 ---
 
-## Services
-
-${formatServices("en")}
-
----
-
-## Projects
-
-${formatProjects("en")}
-
----
-
-## Software
-
-${formatSoftware("en")}
-
----
-
-## About
-
-${formatAbout("en")}
-
----
-
-## Contact
-
-${formatContact()}
-
----
-
-## Site Navigation
-
-${formatNavigation("en")}
-
----
-
-## Agent Endpoints
-
-${formatEndpoints("linked")}
+${assembleSections("en", "\n\n---\n\n")}
 
 ---
 

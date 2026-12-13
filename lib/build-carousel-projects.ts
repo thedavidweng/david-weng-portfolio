@@ -22,33 +22,17 @@ export function buildSoftwareSlide(): CarouselProjectItem {
   };
 }
 
-const CAROUSEL_FIELDS = [
-  "slug",
-  "title",
-  "posterWord",
-  "category",
-  "year",
-  "coverLabel",
-  "coverPalette",
-  "coverImage",
-  "coverWidth",
-  "teaser"
-] as const satisfies ReadonlyArray<keyof CarouselProjectItem>;
-
 export function buildCarouselProjects(source: ProjectItem[]): CarouselProjectItem[] {
-  return source.map((project) => {
-    const entry = Object.fromEntries(
-      CAROUSEL_FIELDS.flatMap((field) =>
-        field !== "coverWidth"
-          ? [[field, project[field as keyof ProjectItem]]]
-          : [],
-      ),
-    ) as unknown as CarouselProjectItem;
-
-    if (project.coverImage) {
-      entry.coverWidth = getImageWidth(project.coverImage);
-    }
-
-    return entry;
-  });
+  return source.map((project) => ({
+    slug: project.slug,
+    title: project.title,
+    posterWord: project.posterWord,
+    category: project.category,
+    year: project.year,
+    coverLabel: project.coverLabel,
+    coverPalette: project.coverPalette,
+    coverImage: project.coverImage,
+    coverWidth: project.coverImage ? getImageWidth(project.coverImage) : undefined,
+    teaser: project.teaser
+  }));
 }

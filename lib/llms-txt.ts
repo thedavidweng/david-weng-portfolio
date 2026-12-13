@@ -1,8 +1,8 @@
 import { projects } from "@/content/projects";
-import { siteIdentity, heroContent, servicesContent, contactContent, blogUrl } from "@/content/site";
+import { siteIdentity, heroContent, contactContent, blogUrl } from "@/content/site";
 import { repoUrl, softwareProjects, softwareTools } from "@/content/software";
 import { SITE_URL } from "@/lib/site-config";
-import { formatEndpoints } from "@/lib/agent-content";
+import { buildAgentData, formatEndpoints } from "@/lib/agent-content";
 import { PROJECT_CATEGORY_SEQUENCE } from "@/lib/project-carousel";
 
 export function generateLlmsTxt(): string {
@@ -20,8 +20,8 @@ export function generateLlmsTxt(): string {
     return [`### ${category}\n${lines}`];
   }).join("\n\n");
 
-  const serviceLines = servicesContent.items
-    .map((s) => `- ${s.title.en}: ${s.description.en}`)
+  const serviceLines = buildAgentData("en").services
+    .map((s) => `- ${s.name}: ${s.description}`)
     .join("\n");
 
   return `# ${siteIdentity.name} Portfolio
