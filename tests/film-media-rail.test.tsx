@@ -37,7 +37,7 @@ test("film media rail opens previews and cycles across stills", async () => {
     })
   );
 
-  const lightbox = screen.getByRole("dialog", { name: /image preview/i });
+  const lightbox = await screen.findByRole("dialog", { name: /image preview/i });
   expect(lightbox).toHaveClass("project-media__lightbox");
   const activeImage = () => lightbox.querySelector(".yarl__slide:not([inert]) img");
 

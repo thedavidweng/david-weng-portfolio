@@ -72,12 +72,17 @@ test("draws, animates, scrubs, and pauses the stems timeline", () => {
   expect(canvas.width).toBe(416);
   expect(context.setTransform).toHaveBeenCalledWith(1, 0, 0, 1, 0, 0);
   expect(timecode).toHaveTextContent("01:20 / 03:32");
+  vi.mocked(canvas.getBoundingClientRect).mockClear();
+  dispatchEvent(new Event("resize"));
+  expect(vi.mocked(canvas.getBoundingClientRect)).toHaveBeenCalledTimes(1);
 
   runFrame(0);
   setVisible(true);
   runFrame(1000);
+  context.fill.mockClear();
   runFrame(13000);
   expect(timecode).toHaveTextContent("03:06 / 03:32");
+  expect(context.fill.mock.calls.length).toBeLessThan(25);
 
   pointer("pointermove", 16);
   runFrame(14000);
