@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-import { readdirSync, statSync, existsSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import { join, dirname, basename, extname, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
@@ -15,34 +15,35 @@ const AVIF_OPTIONS = { quality: 55, effort: 6, chromaSubsampling: "4:2:0" };
 const force = process.argv.includes("--force");
 
 function findAvifFiles(dir) {
-  const results = [];
-  for (const entry of readdirSync(dir)) {
-    const fullPath = join(dir, entry);
-    const stat = statSync(fullPath);
-    if (stat.isDirectory()) {
-      results.push(...findAvifFiles(fullPath));
-    } else if (extname(entry).toLowerCase() === ".avif" && !/@\d+w\.avif$/i.test(entry)) {
-      results.push(fullPath);
-    }
-  }
-  return results;
+  return readdirSync(dir, { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile() && extname(entry.name).toLowerCase() === ".avif" && !/@\d+w\.avif$/i.test(entry.name))
+    .map((entry) => join(entry.parentPath, entry.name));
 }
 
 function toPublicPath(filePath) {
   return `/${relative(PUBLIC_DIR, filePath).split(sep).join("/")}`;
 }
 
-async function generateVariant(srcPath, width) {
+async function generateVariants(srcPath, widths) {
   const ext = extname(srcPath);
-  const base = basename(srcPath, ext);
-  const variantPath = join(dirname(srcPath), `${base}@${width}w${ext}`);
+  const baseName = basename(srcPath, ext);
+  const base = sharp(srcPath);
+  let generated = 0;
+  let skipped = 0;
 
-  if (!force && existsSync(variantPath)) {
-    return { skipped: true };
-  }
-
-  await sharp(srcPath).resize({ width }).avif(AVIF_OPTIONS).toFile(variantPath);
-  return { skipped: false };
+  await Promise.all(
+    widths.map(async (width) => {
+      const variantPath = join(dirname(srcPath), `${baseName}@${width}w${ext}`);
+      if (!force && existsSync(variantPath)) {
+        skipped++;
+        return;
+      }
+      await base.clone().resize({ width }).avif(AVIF_OPTIONS).toFile(variantPath);
+      generated++;
+      console.log(`  ${basename(srcPath)} -> @${width}w`);
+    }),
+  );
+  return { generated, skipped };
 }
 
 async function mapLimit(items, limit, fn) {
@@ -69,20 +70,14 @@ async function main() {
       untouched++;
       continue;
     }
-    for (const width of RESPONSIVE_WIDTHS) {
-      if (width >= originalWidth) continue;
-      tasks.push({ file, width });
-    }
+    const widths = RESPONSIVE_WIDTHS.filter((width) => width < originalWidth);
+    if (widths.length) tasks.push({ file, widths });
   }
 
-  await mapLimit(tasks, CONCURRENCY, async ({ file, width }) => {
-    const result = await generateVariant(file, width);
-    if (result.skipped) {
-      skipped++;
-    } else {
-      generated++;
-      console.log(`  ${basename(file)} -> @${width}w`);
-    }
+  await mapLimit(tasks, CONCURRENCY, async ({ file, widths }) => {
+    const result = await generateVariants(file, widths);
+    skipped += result.skipped;
+    generated += result.generated;
   });
 
   console.log(

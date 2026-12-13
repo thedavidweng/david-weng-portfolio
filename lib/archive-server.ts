@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync } from "node:fs";
+import { closeSync, openSync, readFileSync, readSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { getArchiveStoragePath } from "@/content/archives/_shared";
 import { imageSize } from "image-size";
@@ -18,6 +18,7 @@ const archiveFolderKindMap: Record<string, ArchiveItemKind> = {
 };
 
 const ignoredArchiveFiles = new Set([".gitkeep", ".DS_Store", "README.md"]);
+const archiveDimensionsCache = new Map<string, { width: number; height: number }>();
 
 function isResponsiveVariant(filename: string): boolean {
   return /@\d{3,4}w\.(avif|webp|jpg|jpeg|png)$/i.test(filename);
@@ -82,16 +83,39 @@ export function scanArchiveItemsFromDirectory(directory: string, collection: Arc
 }
 
 function getArchiveImageDimensions(filePath: string, kind: ArchiveItemKind) {
+  let stat;
   try {
-    const dimensions = imageSize(readFileSync(filePath));
+    stat = statSync(filePath);
+  } catch {
+    return archiveFallbackDimensions[kind];
+  }
+  const cacheKey = `${filePath}:${stat.mtimeMs}:${stat.size}`;
+  const cached = archiveDimensionsCache.get(cacheKey);
+  if (cached) return cached;
 
+  try {
+    const descriptor = openSync(filePath, "r");
+    const buffer = Buffer.alloc(64 * 1024);
+    let bytesRead: number;
+    try {
+      bytesRead = readSync(descriptor, buffer, 0, buffer.length, 0);
+    } finally {
+      closeSync(descriptor);
+    }
+    let dimensions;
+    try {
+      dimensions = imageSize(buffer.subarray(0, bytesRead));
+    } catch {
+      dimensions = imageSize(readFileSync(filePath));
+    }
     if (dimensions.width && dimensions.height) {
-      return {
-        width: dimensions.width,
-        height: dimensions.height
-      };
+      const result = { width: dimensions.width, height: dimensions.height };
+      archiveDimensionsCache.set(cacheKey, result);
+      return result;
     }
   } catch {}
 
-  return archiveFallbackDimensions[kind];
+  const fallback = archiveFallbackDimensions[kind];
+  archiveDimensionsCache.set(cacheKey, fallback);
+  return fallback;
 }
