@@ -11,7 +11,7 @@ const shapes: ((u: number, r: () => number) => number)[] = [
   (u, r) => Math.max(0, Math.sin(u * 23 + 1.2)) ** 0.6 * (u > 0.08 ? 1 : 0.15) * (0.35 + 0.65 * r()),
   (u, r) => (u > 0.05 ? 1 : 0) * (Math.exp(-((u * 64) % 1) * 7) * 0.9 + 0.12 * r()),
   (u, r) => 0.28 + 0.32 * (0.5 + 0.5 * Math.sin(u * 11)) + 0.18 * r(),
-  (u, r) => (0.18 + 0.42 * Math.abs(Math.sin(u * 5.3 + 0.7))) * (0.55 + 0.45 * r())
+  (u, r) => (0.18 + 0.42 * Math.abs(Math.sin(u * 5.3 + 0.7))) * (0.55 + 0.45 * r()),
 ];
 
 const clock = (seconds: number) =>

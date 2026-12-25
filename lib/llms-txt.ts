@@ -1,27 +1,22 @@
 import { projects } from "@/content/projects";
-import { siteIdentity, heroContent, contactContent, blogUrl } from "@/content/site";
+import { blogUrl, contactContent, heroContent, siteIdentity } from "@/content/site";
 import { repoUrl, softwareProjects, softwareTools } from "@/content/software";
-import { SITE_URL } from "@/lib/site-config";
 import { buildAgentData, formatEndpoints } from "@/lib/agent-content";
 import { PROJECT_CATEGORY_SEQUENCE } from "@/lib/project-carousel";
+import { SITE_URL } from "@/lib/site-config";
 
 export function generateLlmsTxt(): string {
   const projectSections = PROJECT_CATEGORY_SEQUENCE.flatMap((category) => {
     const items = projects.filter((p) => p.category.en === category);
     if (items.length === 0) return [];
 
-    const lines = items
-      .map(
-        (p) =>
-          `- [${p.title.en}](${SITE_URL}/projects/${p.slug}): ${p.summary.en}`
-      )
-      .join("\n");
+    const lines = items.map((p) => `- [${p.title.en}](${SITE_URL}/projects/${p.slug}): ${p.summary.en}`).join("\n");
 
     return [`### ${category}\n${lines}`];
   }).join("\n\n");
 
-  const serviceLines = buildAgentData("en").services
-    .map((s) => `- ${s.name}: ${s.description}`)
+  const serviceLines = buildAgentData("en")
+    .services.map((s) => `- ${s.name}: ${s.description}`)
     .join("\n");
 
   return `# ${siteIdentity.name} Portfolio

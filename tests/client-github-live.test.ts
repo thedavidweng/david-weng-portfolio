@@ -5,11 +5,12 @@ const repos = {
   incomplete_results: false,
   items: [
     { name: "alpha", stargazers_count: 5, pushed_at: "2024-01-01T00:00:00Z" },
-    { name: "beta", stargazers_count: 0, pushed_at: "2024-06-01T00:00:00Z" }
-  ]
+    { name: "beta", stargazers_count: 0, pushed_at: "2024-06-01T00:00:00Z" },
+  ],
 };
 
-const respond = (body: unknown, ok = true) => Promise.resolve({ ok, status: ok ? 200 : 403, json: () => Promise.resolve(body) });
+const respond = (body: unknown, ok = true) =>
+  Promise.resolve({ ok, status: ok ? 200 : 403, json: () => Promise.resolve(body) });
 
 function mockFetch(repoResponse: Promise<unknown>, prResponse: Promise<unknown>) {
   const fetch = vi.fn((url: string) => (url.includes("search/repositories") ? repoResponse : prResponse));

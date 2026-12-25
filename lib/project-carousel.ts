@@ -14,13 +14,13 @@ export type ProjectCategoryGroup = {
 
 export function orderProjectsByCategory<T extends { category: { en: string } }>(projects: T[]): T[] {
   return PROJECT_CATEGORY_SEQUENCE.flatMap((categoryId) =>
-    projects.filter((project) => project.category.en === categoryId)
+    projects.filter((project) => project.category.en === categoryId),
   );
 }
 
 export function buildProjectCategoryGroups(
   orderedProjects: CarouselProjectItem[],
-  locale: Locale
+  locale: Locale,
 ): ProjectCategoryGroup[] {
   const groups: ProjectCategoryGroup[] = [];
   let startIndex = 0;
@@ -33,7 +33,7 @@ export function buildProjectCategoryGroups(
       id,
       label: getLocalizedText(items[0].category, locale),
       startIndex,
-      endIndex: startIndex + items.length - 1
+      endIndex: startIndex + items.length - 1,
     });
     startIndex += items.length;
   }

@@ -66,17 +66,8 @@ export function LightboxDialog({
       }}
       render={{
         controls: () => (
-          <button
-            aria-label={closeLabel}
-            className="project-media__lightbox-close"
-            onClick={onClose}
-            type="button"
-          >
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              className="project-media__lightbox-close-icon"
-            >
+          <button aria-label={closeLabel} className="project-media__lightbox-close" onClick={onClose} type="button">
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="project-media__lightbox-close-icon">
               <path d={CLOSE_ICON_PATH} fill="currentColor" />
             </svg>
           </button>

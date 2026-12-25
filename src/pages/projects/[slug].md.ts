@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
-import { getProjectMarkdownStaticPaths } from "@/lib/project-pages";
+
 import { generateProjectMd } from "@/lib/project-md";
+import { getProjectMarkdownStaticPaths } from "@/lib/project-pages";
 import { markdownResponse } from "@/lib/responses";
 import type { ProjectItem } from "@/types/content";
 

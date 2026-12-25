@@ -1,8 +1,8 @@
 import { projects } from "@/content/projects";
-import { getProjectBySlug } from "@/lib/projects";
-import { buildProjectMetadata } from "@/lib/project-metadata";
-import { buildCreativeWorkSchema } from "@/lib/jsonld";
 import { getProjectPath } from "@/lib/i18n";
+import { buildCreativeWorkSchema } from "@/lib/jsonld";
+import { buildProjectMetadata } from "@/lib/project-metadata";
+import { getProjectBySlug } from "@/lib/projects";
 import type { Locale } from "@/types/content";
 
 export function buildProjectPageData(slug: string, locale: Locale) {
@@ -28,8 +28,8 @@ export function getProjectPageStaticPaths(locale: Locale) {
           project: data.project,
           pathname: data.pathname,
           metadata: data.metadata,
-          jsonLd: data.jsonLd
-        }
+          jsonLd: data.jsonLd,
+        },
       };
     })
     .filter((entry): entry is NonNullable<typeof entry> => entry !== null);

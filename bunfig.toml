@@ -1,24 +1,23 @@
 [install]
-minimumReleaseAge = 0
-minimumReleaseAgeExcludes = [
-  "vite",
-  "@vitejs/*",
-  "astro",
-  "@astrojs/*",
-  "oxlint",
-  "@oxlint/*",
-  "@types/node",
-  "webpack",
-  "workerd",
-  "miniflare",
-  "@cloudflare/*",
-  "@napi-rs/*",
-  "vite-plus",
-  "@voidzero-dev/*",
-  "oxlint-tsgolint",
-  "@oxlint-tsgolint/*",
-  "oxfmt",
-  "@oxfmt/*",
-  "vitest",
-  "@vitest/*",
-]
+# Give npm a week to catch malicious releases.
+minimumReleaseAge = 604800
+
+[lint]
+typeAware = true
+maxWarnings = 0
+
+[lint.rules]
+"no-inline-comments" = "error"
+"no-warning-comments" = ["error", { terms = ["todo", "fixme", "xxx", "hack"], location = "anywhere" }]
+"no-empty" = ["error", { allowEmptyCatch = true }]
+
+# Mocks implement async interfaces and save prototype methods to restore them.
+[[lint.overrides]]
+files = ["tests/**"]
+rules = { "@typescript-eslint/require-await" = "off", "@typescript-eslint/unbound-method" = "off" }
+
+[fmt]
+printWidth = 120
+ignorePatterns = ["*.md", "public/"]
+sortImports = true
+sortPackageJson = true

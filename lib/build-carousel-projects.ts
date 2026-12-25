@@ -18,7 +18,7 @@ export function buildSoftwareSlide(): CarouselProjectItem {
     coverImage: SOFTWARE_COVER,
     coverWidth: getImageWidth(SOFTWARE_COVER),
     teaser: software.teaser,
-    href: localized("/software/", "/zh/software/")
+    href: localized("/software/", "/zh/software/"),
   };
 }
 
@@ -33,6 +33,6 @@ export function buildCarouselProjects(source: ProjectItem[]): CarouselProjectIte
     coverPalette: project.coverPalette,
     coverImage: project.coverImage,
     coverWidth: project.coverImage ? getImageWidth(project.coverImage) : undefined,
-    teaser: project.teaser
+    teaser: project.teaser,
   }));
 }

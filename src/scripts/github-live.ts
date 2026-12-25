@@ -4,7 +4,9 @@ type Repo = { name: string; stargazers_count: number; pushed_at: string };
 type RepoSearch = { total_count: number; incomplete_results: boolean; items: Repo[] };
 
 const github = <T>(path: string) =>
-  fetch(`https://api.github.com/${path}`).then((res) => (res.ok ? (res.json() as Promise<T>) : Promise.reject(res.status)));
+  fetch(`https://api.github.com/${path}`).then((res) =>
+    res.ok ? (res.json() as Promise<T>) : Promise.reject(new Error(`GitHub API ${res.status}`)),
+  );
 
 export function initGithubLive() {
   const lang = document.documentElement.lang;
@@ -37,7 +39,11 @@ export function initGithubLive() {
 
       const latest = items.reduce((a, b) => (a.pushed_at > b.pushed_at ? a : b));
       const activity = document.querySelector("[data-activity]");
-      if (activity) activity.textContent = fillTemplate(pushedTemplate, { time: formatAgo(latest.pushed_at, lang), repo: latest.name });
+      if (activity)
+        activity.textContent = fillTemplate(pushedTemplate, {
+          time: formatAgo(latest.pushed_at, lang),
+          repo: latest.name,
+        });
 
       if (incomplete_results || items.length < total_count) return;
       const repoStat = document.querySelector('[data-stat="repos"]');
@@ -47,7 +53,9 @@ export function initGithubLive() {
     })
     .catch(() => {});
 
-  github<{ total_count: number }>(`search/issues?q=${encodeURIComponent(`author:${user} type:pr is:merged -user:${user}`)}&per_page=1`)
+  github<{ total_count: number }>(
+    `search/issues?q=${encodeURIComponent(`author:${user} type:pr is:merged -user:${user}`)}&per_page=1`,
+  )
     .then(({ total_count }) => {
       for (const el of document.querySelectorAll("[data-prs]")) el.textContent = String(total_count);
     })

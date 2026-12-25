@@ -1,7 +1,8 @@
 import { within } from "@testing-library/dom";
-import { renderAstroPage } from "@/tests/helpers/render-astro";
-import ProjectLayout from "@/src/layouts/ProjectLayout.astro";
+
 import { buildProjectPageData } from "@/lib/project-pages";
+import ProjectLayout from "@/src/layouts/ProjectLayout.astro";
+import { renderAstroPage } from "@/tests/helpers/render-astro";
 
 async function renderProjectPage(slug: string, locale: "en" | "zh") {
   const data = buildProjectPageData(slug, locale);
@@ -22,8 +23,14 @@ test("renders localized chinese project detail content and language switch", asy
   expect(page.queryByRole("heading", { name: /档案墙/i })).not.toBeInTheDocument();
   expect(page.queryByRole("heading", { name: /混合媒介结构/i })).not.toBeInTheDocument();
   expect(page.getByRole("heading", { name: /演职人员/i })).toBeInTheDocument();
-  expect(page.getAllByRole("link", { name: /^翁佳宸/i })[0]).toHaveAttribute("href", "https://www.imdb.com/name/nm16014585/");
-  expect(page.getAllByRole("link", { name: /^陈镘伊/i })[0]).toHaveAttribute("href", "https://www.imdb.com/name/nm16014588/");
+  expect(page.getAllByRole("link", { name: /^翁佳宸/i })[0]).toHaveAttribute(
+    "href",
+    "https://www.imdb.com/name/nm16014585/",
+  );
+  expect(page.getAllByRole("link", { name: /^陈镘伊/i })[0]).toHaveAttribute(
+    "href",
+    "https://www.imdb.com/name/nm16014588/",
+  );
   expect(page.getAllByRole("link", { name: /IMDb/i }).length).toBeGreaterThan(0);
   expect(page.getAllByRole("link", { name: /豆瓣/i }).length).toBeGreaterThan(0);
 });
@@ -42,7 +49,7 @@ test("renders dedicated film pages with full posters, linked credits, and horizo
   expect(thePills.page.getAllByRole("img", { name: /The Pills main poster/i }).length).toBeGreaterThan(0);
   expect(within(englishCredits as HTMLElement).getAllByRole("link", { name: /^David Weng/i })[0]).toHaveAttribute(
     "href",
-    "https://www.imdb.com/name/nm16014585/"
+    "https://www.imdb.com/name/nm16014585/",
   );
   expect(thePills.page.getByRole("heading", { name: /^Stills$/i })).toBeInTheDocument();
   expect(thePills.page.getByRole("heading", { name: /^Posters$/i })).toBeInTheDocument();
@@ -69,14 +76,8 @@ test("renders gourd film release links on the english detail page", async () => 
   const { page } = await renderProjectPage("gourd", "en");
 
   expect(page.getByRole("heading", { name: /^Gourd$/i })).toBeInTheDocument();
-  expect(page.getByRole("link", { name: /IMDb/i })).toHaveAttribute(
-    "href",
-    "https://www.imdb.com/title/tt35677249/"
-  );
-  expect(page.getByRole("link", { name: /FilmFreeway/i })).toHaveAttribute(
-    "href",
-    "https://filmfreeway.com/GOURD"
-  );
+  expect(page.getByRole("link", { name: /IMDb/i })).toHaveAttribute("href", "https://www.imdb.com/title/tt35677249/");
+  expect(page.getByRole("link", { name: /FilmFreeway/i })).toHaveAttribute("href", "https://filmfreeway.com/GOURD");
 });
 
 test("renders linked rich-text summary on the english gourd detail page", async () => {
@@ -84,11 +85,11 @@ test("renders linked rich-text summary on the english gourd detail page", async 
   const summary = doc.querySelector(".project-hero__summary");
 
   expect(summary).toHaveTextContent(
-    'A short film made in high school, loosely adapted from "The Artist(opens in new tab)" by Shiga Naoya.'
+    'A short film made in high school, loosely adapted from "The Artist(opens in new tab)" by Shiga Naoya.',
   );
   expect(page.getByRole("link", { name: /^The Artist/i })).toHaveAttribute(
     "href",
-    "https://en.wikisource.org/wiki/Modern_Japanese_Stories/The_Artist"
+    "https://en.wikisource.org/wiki/Modern_Japanese_Stories/The_Artist",
   );
 });
 
@@ -99,7 +100,7 @@ test("renders linked rich-text summary on the chinese gourd detail page", async 
   expect(summary).toHaveTextContent("高中拍摄的微电影，松散地改编自志贺直哉《清兵卫和葫芦》(opens in new tab)");
   expect(page.getByRole("link", { name: /清兵卫和葫芦/i })).toHaveAttribute(
     "href",
-    "https://ja.wikipedia.org/wiki/%E6%B8%85%E5%85%B5%E8%A1%9B%E3%81%A8%E7%93%A2%E7%AE%AA"
+    "https://ja.wikipedia.org/wiki/%E6%B8%85%E5%85%B5%E8%A1%9B%E3%81%A8%E7%93%A2%E7%AE%AA",
   );
 });
 
@@ -216,7 +217,7 @@ test("archive project pages render a bottom-anchored catalog ledger with roles a
   expect(page.queryByText("Formats")).not.toBeInTheDocument();
   expect(doc.querySelector(".project-hero__archive-watermark")).toHaveTextContent("BEATY");
   expect(doc.querySelector(".project-hero__cover-meta--archive span")).toHaveTextContent(
-    "Annual report, signage & booklets"
+    "Annual report, signage & booklets",
   );
   expect(doc.querySelectorAll(".project-hero__cover-meta--archive span")).toHaveLength(1);
 });

@@ -8,5 +8,5 @@ export const AGENT_ENDPOINTS = [
   { path: "/index.md", description: "English homepage markdown" },
   { path: "/zh/index.md", description: "Chinese homepage markdown" },
   { path: "/sitemap.xml", description: "XML sitemap" },
-  { path: "/robots.txt", description: "Robots policy" }
+  { path: "/robots.txt", description: "Robots policy" },
 ] as const;

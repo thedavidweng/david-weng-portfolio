@@ -34,19 +34,19 @@ export function installObserverMocks() {
   beforeAll(() => {
     Object.defineProperty(window, "IntersectionObserver", {
       configurable: true,
-      value: MockIntersectionObserver
+      value: MockIntersectionObserver,
     });
     Object.defineProperty(globalThis, "IntersectionObserver", {
       configurable: true,
-      value: MockIntersectionObserver
+      value: MockIntersectionObserver,
     });
     Object.defineProperty(window, "ResizeObserver", {
       configurable: true,
-      value: MockResizeObserver
+      value: MockResizeObserver,
     });
     Object.defineProperty(globalThis, "ResizeObserver", {
       configurable: true,
-      value: MockResizeObserver
+      value: MockResizeObserver,
     });
   });
 }

@@ -1,8 +1,9 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { ProjectsSection } from "@/src/islands/ProjectsSection";
+
 import { projects } from "@/content/projects";
 import { buildCarouselProjects } from "@/lib/build-carousel-projects";
+import { ProjectsSection } from "@/src/islands/ProjectsSection";
 
 const carouselProjects = buildCarouselProjects(projects);
 import { installObserverMocks } from "@/tests/helpers/dom-observers";
@@ -27,53 +28,54 @@ test("renders a responsive reel with legacy project content and filtering contro
   expect(screen.getByRole("toolbar", { name: /project categories/i })).toBeInTheDocument();
   expect(screen.getByRole("region", { name: /projects carousel/i })).toBeInTheDocument();
   expect(screen.queryByRole("button", { name: /^all$/i })).not.toBeInTheDocument();
-  expect(screen.getAllByRole("button").slice(0, 3).map((button) => button.textContent)).toEqual([
-    "Client",
-    "Film",
-    "Video"
-  ]);
+  expect(
+    screen
+      .getAllByRole("button")
+      .slice(0, 3)
+      .map((button) => button.textContent),
+  ).toEqual(["Client", "Film", "Video"]);
   expect(screen.getByRole("button", { name: /next projects/i })).toBeInTheDocument();
   expect(
     screen.getByRole("link", {
-      name: /open project archive for beaty biodiversity museum/i
-    })
+      name: /open project archive for beaty biodiversity museum/i,
+    }),
   ).toBeInTheDocument();
   expect(screen.queryByText("View project")).not.toBeInTheDocument();
   expect(screen.queryByText("Open archive item")).not.toBeInTheDocument();
   expect(
     screen.getByRole("link", {
-      name: /open project archive for bc \+ ai ecosystem/i
-    })
+      name: /open project archive for bc \+ ai ecosystem/i,
+    }),
   ).toBeInTheDocument();
   expect(
     screen.getByRole("link", {
-      name: /open project archive for theupgrade\.ai/i
-    })
+      name: /open project archive for theupgrade\.ai/i,
+    }),
   ).toBeInTheDocument();
 
   expect(screen.queryByRole("button", { name: /^writing$/i })).not.toBeInTheDocument();
   expect(
     screen.queryByRole("link", {
-      name: /open project transcending barriers/i
-    })
+      name: /open project transcending barriers/i,
+    }),
   ).not.toBeInTheDocument();
 
   await user.click(screen.getByRole("button", { name: /^video$/i }));
 
   expect(
     screen.getByRole("link", {
-      name: /open project commissioned video work/i
-    })
+      name: /open project commissioned video work/i,
+    }),
   ).toBeInTheDocument();
   expect(
     screen.getByRole("link", {
-      name: /open project personal video projects/i
-    })
+      name: /open project personal video projects/i,
+    }),
   ).toBeInTheDocument();
   expect(
     screen.queryByRole("link", {
-      name: /open project persona 5 style campaign video/i
-    })
+      name: /open project persona 5 style campaign video/i,
+    }),
   ).not.toBeInTheDocument();
 
   await user.click(screen.getByRole("button", { name: /^film$/i }));
@@ -84,8 +86,8 @@ test("renders a responsive reel with legacy project content and filtering contro
   });
   expect(
     screen.getByRole("link", {
-      name: /open project gourd/i
-    })
+      name: /open project gourd/i,
+    }),
   ).toBeInTheDocument();
   expect(screen.queryByRole("link", { name: /^The Artist$/i })).not.toBeInTheDocument();
 });
@@ -100,28 +102,29 @@ test("renders localized labels and links in chinese", async () => {
   expect(screen.getByRole("region", { name: /项目轮播/i })).toBeInTheDocument();
   expect(screen.getByRole("button", { name: /^客户$/i })).toHaveClass("filter-chip--active");
   expect(screen.queryByRole("button", { name: /^全部$/i })).not.toBeInTheDocument();
-  expect(screen.getAllByRole("button").slice(0, 3).map((button) => button.textContent)).toEqual([
-    "客户",
-    "电影",
-    "视频"
-  ]);
+  expect(
+    screen
+      .getAllByRole("button")
+      .slice(0, 3)
+      .map((button) => button.textContent),
+  ).toEqual(["客户", "电影", "视频"]);
   expect(screen.getByRole("button", { name: /下一组项目/i })).toBeInTheDocument();
   expect(
     screen.getByRole("link", {
-      name: /Beaty Biodiversity Museum 档案/i
-    })
+      name: /Beaty Biodiversity Museum 档案/i,
+    }),
   ).toHaveAttribute("href", "/zh/projects/beaty-biodiversity-museum-annual-report-2022-2023");
   expect(screen.queryByText("查看项目")).not.toBeInTheDocument();
   expect(screen.queryByText("打开项目档案")).not.toBeInTheDocument();
   expect(
     screen.queryByRole("link", {
-      name: /open project david's blog/i
-    })
+      name: /open project david's blog/i,
+    }),
   ).not.toBeInTheDocument();
   expect(
     screen.queryByRole("link", {
-      name: /open project transcending barriers/i
-    })
+      name: /open project transcending barriers/i,
+    }),
   ).not.toBeInTheDocument();
   expect(screen.getByRole("button", { name: /^电影$/i })).toBeInTheDocument();
   expect(screen.getByRole("button", { name: /^视频$/i })).toBeInTheDocument();
@@ -135,18 +138,18 @@ test("renders localized labels and links in chinese", async () => {
   });
   expect(
     screen.getByRole("link", {
-      name: /委托视频项目/i
-    })
+      name: /委托视频项目/i,
+    }),
   ).toHaveAttribute("href", "/zh/projects/commissioned-video-work");
   expect(
     screen.getByRole("link", {
-      name: /个人视频项目/i
-    })
+      name: /个人视频项目/i,
+    }),
   ).toHaveAttribute("href", "/zh/projects/personal-video-projects");
   expect(
     screen.queryByRole("link", {
-      name: /persona 5/i
-    })
+      name: /persona 5/i,
+    }),
   ).not.toBeInTheDocument();
 
   await user.click(screen.getByRole("button", { name: /^电影$/i }));
@@ -157,7 +160,7 @@ test("renders localized labels and links in chinese", async () => {
   });
   expect(
     screen.getByRole("link", {
-      name: /清兵卫/i
-    })
+      name: /清兵卫/i,
+    }),
   ).toHaveAttribute("href", "/zh/projects/gourd");
 });

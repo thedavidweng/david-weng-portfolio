@@ -1,8 +1,12 @@
-import { searchPalette, type PaletteData, type PaletteEntry } from "@/lib/palette-search";
+import { type PaletteData, type PaletteEntry, searchPalette } from "@/lib/palette-search";
 import { isDark, toggleTheme } from "@/src/scripts/theme";
 import { copyText } from "@/src/scripts/ui";
 
-const h = <K extends keyof HTMLElementTagNameMap>(tag: K, props: Partial<HTMLElementTagNameMap[K]>, ...children: Node[]) => {
+const h = <K extends keyof HTMLElementTagNameMap>(
+  tag: K,
+  props: Partial<HTMLElementTagNameMap[K]>,
+  ...children: Node[]
+) => {
   const node = Object.assign(document.createElement(tag), props);
   node.append(...children);
   return node;
@@ -59,18 +63,20 @@ export function initPalette() {
     options = results.map((entry, i) =>
       h(
         "li",
-        { className: "palette__option", id: `palette-option-${i}`, role: "option" } as Partial<HTMLLIElement>,
+        { className: "palette__option", id: `palette-option-${i}`, role: "option" },
         h("span", { textContent: titleOf(entry) }),
-        h("small", { textContent: entry.hint })
-      )
+        h("small", { textContent: entry.hint }),
+      ),
     );
     const items = options.flatMap((option, i) =>
       !query.trim() && results[i].group !== results[i - 1]?.group
-        ? [h("li", { className: "palette__group", role: "presentation", textContent: results[i].group } as Partial<HTMLLIElement>), option]
-        : [option]
+        ? [h("li", { className: "palette__group", role: "presentation", textContent: results[i].group }), option]
+        : [option],
     );
     list!.replaceChildren(
-      ...(items.length ? items : [h("li", { className: "palette__empty", role: "presentation", textContent: data.labels.empty } as Partial<HTMLLIElement>)])
+      ...(items.length
+        ? items
+        : [h("li", { className: "palette__empty", role: "presentation", textContent: data.labels.empty })]),
     );
     list!.scrollTop = 0;
     select(0);
@@ -93,7 +99,8 @@ export function initPalette() {
     else input!.focus();
   }
 
-  const indexOf = (event: Event) => options.indexOf((event.target as Element).closest(".palette__option") as HTMLLIElement);
+  const indexOf = (event: Event) =>
+    options.indexOf((event.target as Element).closest(".palette__option") as HTMLLIElement);
 
   input.addEventListener("input", render);
   input.addEventListener("keydown", (event) => {

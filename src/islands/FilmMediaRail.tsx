@@ -1,9 +1,10 @@
 import { StrictMode, useMemo, useState } from "react";
-import type { Locale, LocalizedText, ProjectMediaItem } from "@/types/content";
+
 import { getLocalizedText } from "@/lib/i18n";
-import { ProjectMediaLightbox } from "@/src/islands/ProjectMediaLightbox";
 import { PortfolioImage } from "@/src/islands/_shared/PortfolioImage";
 import { isPreviewImageItem } from "@/src/islands/_shared/preview-image";
+import { ProjectMediaLightbox } from "@/src/islands/ProjectMediaLightbox";
+import type { Locale, LocalizedText, ProjectMediaItem } from "@/types/content";
 
 type FilmMediaRailProps = {
   cardClassName: string;
@@ -28,10 +29,7 @@ export function FilmMediaRail({
   railClassName,
   sizes,
 }: FilmMediaRailProps) {
-  const previewItems = useMemo(
-    () => items.filter(isPreviewImageItem),
-    [items],
-  );
+  const previewItems = useMemo(() => items.filter(isPreviewImageItem), [items]);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
   return (

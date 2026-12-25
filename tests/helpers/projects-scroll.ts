@@ -1,30 +1,30 @@
 import { fireEvent, screen } from "@testing-library/react";
 
 export function installNativeScrollLayout(container: HTMLElement) {
-  const viewport = screen.getByRole("region", { name: /projects carousel|项目轮播/i }) as HTMLDivElement;
-  const slides = Array.from(container.querySelectorAll(".projects__slide")) as HTMLAnchorElement[];
+  const viewport = screen.getByRole<HTMLDivElement>("region", { name: /projects carousel|项目轮播/i });
+  const slides = Array.from(container.querySelectorAll<HTMLAnchorElement>(".projects__slide"));
   const slideWidth = 320;
 
   Object.defineProperty(viewport, "scrollLeft", {
     configurable: true,
     value: 0,
-    writable: true
+    writable: true,
   });
 
   Object.defineProperty(viewport, "clientWidth", {
     configurable: true,
-    value: 960
+    value: 960,
   });
 
   Object.defineProperty(viewport, "scrollWidth", {
     configurable: true,
-    value: slides.length * slideWidth
+    value: slides.length * slideWidth,
   });
 
   slides.forEach((slide, index) => {
     Object.defineProperty(slide, "offsetLeft", {
       configurable: true,
-      get: () => index * slideWidth
+      get: () => index * slideWidth,
     });
   });
 
@@ -37,7 +37,7 @@ export function installNativeScrollLayout(container: HTMLElement) {
 
   Object.defineProperty(viewport, "scrollTo", {
     configurable: true,
-    value: scrollTo
+    value: scrollTo,
   });
 
   fireEvent(window, new Event("resize"));

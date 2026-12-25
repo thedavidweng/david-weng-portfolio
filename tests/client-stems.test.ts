@@ -15,7 +15,7 @@ const context = {
   fill: vi.fn(),
   fillRect: vi.fn(),
   fillStyle: "",
-  globalAlpha: 1
+  globalAlpha: 1,
 };
 
 vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) => frames.push(callback));
@@ -26,7 +26,7 @@ vi.stubGlobal(
       intersect = callback;
     }
     observe() {}
-  }
+  },
 );
 vi.stubGlobal(
   "ResizeObserver",
@@ -35,7 +35,7 @@ vi.stubGlobal(
       resize = callback;
     }
     observe() {}
-  }
+  },
 );
 
 const runFrame = (now: number) => frames.shift()?.(now);

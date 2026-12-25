@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+
 import { projectDetailContent } from "@/content/project-detail";
 import { ProjectMediaLightbox } from "@/src/islands/ProjectMediaLightbox";
 import type { ProjectMediaItem } from "@/types/content";
@@ -11,7 +12,7 @@ const previewImages: ProjectMediaItem[] = [
     description: { en: "", zh: "" },
     src: "/projects/film/still-01.jpg",
     width: 1600,
-    height: 900
+    height: 900,
   },
   {
     type: "image",
@@ -19,38 +20,26 @@ const previewImages: ProjectMediaItem[] = [
     description: { en: "", zh: "" },
     src: "/projects/film/still-02.jpg",
     width: 1600,
-    height: 900
-  }
+    height: 900,
+  },
 ];
 
 const lightboxProps = {
   closePreviewLabel: projectDetailContent.closePreviewLabel,
   locale: "en" as const,
-  previewDialogLabel: projectDetailContent.previewDialogLabel
+  previewDialogLabel: projectDetailContent.previewDialogLabel,
 };
 
 test("renders nothing when the active index is null", () => {
   const { container } = render(
-    <ProjectMediaLightbox
-      {...lightboxProps}
-      activeIndex={null}
-      items={previewImages}
-      onClose={() => undefined}
-    />
+    <ProjectMediaLightbox {...lightboxProps} activeIndex={null} items={previewImages} onClose={() => undefined} />,
   );
 
   expect(container).toBeEmptyDOMElement();
 });
 
 test("opens a YARL lightbox with the active slide image", async () => {
-  render(
-    <ProjectMediaLightbox
-      {...lightboxProps}
-      activeIndex={0}
-      items={previewImages}
-      onClose={() => undefined}
-    />
-  );
+  render(<ProjectMediaLightbox {...lightboxProps} activeIndex={0} items={previewImages} onClose={() => undefined} />);
 
   const lightbox = await screen.findByRole("dialog", { name: /image preview/i });
   expect(lightbox).toHaveClass("project-media__lightbox");
@@ -60,14 +49,7 @@ test("opens a YARL lightbox with the active slide image", async () => {
 test("closes when the slide backdrop is clicked", async () => {
   const onClose = vi.fn();
 
-  render(
-    <ProjectMediaLightbox
-      {...lightboxProps}
-      activeIndex={0}
-      items={previewImages}
-      onClose={onClose}
-    />
-  );
+  render(<ProjectMediaLightbox {...lightboxProps} activeIndex={0} items={previewImages} onClose={onClose} />);
 
   await screen.findByRole("dialog", { name: /image preview/i });
   const slideBackdrop = document.querySelector(".yarl__slide:not([inert])");
@@ -84,14 +66,7 @@ test("closes from the custom close button", async () => {
   const user = userEvent.setup();
   const onClose = vi.fn();
 
-  render(
-    <ProjectMediaLightbox
-      {...lightboxProps}
-      activeIndex={0}
-      items={previewImages}
-      onClose={onClose}
-    />
-  );
+  render(<ProjectMediaLightbox {...lightboxProps} activeIndex={0} items={previewImages} onClose={onClose} />);
 
   await screen.findByRole("dialog", { name: /image preview/i });
   await user.click(screen.getByRole("button", { name: /close preview/i }));
@@ -112,7 +87,7 @@ test("reports carousel navigation through onIndexChange", async () => {
       items={previewImages}
       onClose={() => undefined}
       onIndexChange={onIndexChange}
-    />
+    />,
   );
 
   await screen.findByRole("dialog", { name: /image preview/i });
@@ -125,7 +100,7 @@ test("reports carousel navigation through onIndexChange", async () => {
       items={previewImages}
       onClose={() => undefined}
       onIndexChange={onIndexChange}
-    />
+    />,
   );
 
   await user.click(screen.getByRole("button", { name: /previous image/i }));
@@ -137,7 +112,7 @@ test("reports carousel navigation through onIndexChange", async () => {
       items={previewImages}
       onClose={() => undefined}
       onIndexChange={onIndexChange}
-    />
+    />,
   );
 
   await user.keyboard("{ArrowRight}");
@@ -149,7 +124,7 @@ test("reports carousel navigation through onIndexChange", async () => {
       items={previewImages}
       onClose={() => undefined}
       onIndexChange={onIndexChange}
-    />
+    />,
   );
 
   await user.keyboard("{ArrowLeft}");
@@ -159,10 +134,10 @@ test("reports carousel navigation through onIndexChange", async () => {
     <ProjectMediaLightbox
       {...lightboxProps}
       activeIndex={0}
-      items={[previewImages[0]!]}
+      items={[previewImages[0]]}
       onClose={() => undefined}
       onIndexChange={onIndexChange}
-    />
+    />,
   );
 
   expect(screen.getByRole("button", { name: /next image/i })).toBeDisabled();
@@ -177,7 +152,7 @@ test("localizes navigation labels for non-English locales", async () => {
       items={previewImages}
       locale="zh"
       onClose={() => undefined}
-    />
+    />,
   );
 
   expect(await screen.findByRole("button", { name: /下一张/i })).toBeInTheDocument();

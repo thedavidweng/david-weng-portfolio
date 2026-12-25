@@ -1,6 +1,7 @@
 import { existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+
 import { aliasSitemapXml } from "../scripts/sitemap-alias.mjs";
 
 test("aliasSitemapXml copies sitemap-0.xml to sitemap.xml", () => {

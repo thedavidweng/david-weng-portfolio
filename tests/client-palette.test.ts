@@ -6,10 +6,10 @@ const data: PaletteData = {
     { group: "Pages", title: "Contact", hint: "Say hi", href: "#contact" },
     { group: "Pages", title: "Blog", hint: "Writing", href: "https://example.com/blog" },
     { group: "Actions", title: "Theme", hint: "Switch", action: "theme" },
-    { group: "Actions", title: "Email", hint: "a@b.c", action: "copy" }
+    { group: "Actions", title: "Email", hint: "a@b.c", action: "copy" },
   ],
   labels: { lightTheme: "Light theme", darkTheme: "Dark theme", copied: "Copied!", empty: "Nothing found" },
-  email: "a@b.c"
+  email: "a@b.c",
 };
 
 const writeText = vi.fn(() => Promise.resolve());
@@ -61,7 +61,12 @@ test("opening lists every entry under group headings with the first selected", (
   expect(input.value).toBe("");
   expect(document.activeElement).toBe(input);
   expect([...list.querySelectorAll(".palette__group")].map((li) => li.textContent)).toEqual(["Pages", "Actions"]);
-  expect(options().map((li) => li.querySelector("span")!.textContent)).toEqual(["Contact", "Blog", "Dark theme", "Email"]);
+  expect(options().map((li) => li.querySelector("span")!.textContent)).toEqual([
+    "Contact",
+    "Blog",
+    "Dark theme",
+    "Email",
+  ]);
   expect(input).toHaveAttribute("aria-activedescendant", "palette-option-0");
   open();
   expect(options()).toHaveLength(4);
@@ -101,7 +106,9 @@ test("arrow keys and pointer movement change the selection with wrap-around", ()
   expect(list.scrollTop).toBe(0);
   key(input, { key: "ArrowDown", isComposing: true });
   expect(input).toHaveAttribute("aria-activedescendant", "palette-option-0");
-  options()[2].querySelector("small")!.dispatchEvent(new MouseEvent("pointermove", { bubbles: true }));
+  options()[2]
+    .querySelector("small")!
+    .dispatchEvent(new MouseEvent("pointermove", { bubbles: true }));
   expect(options()[2]).toHaveAttribute("aria-selected", "true");
   list.querySelector(".palette__group")!.dispatchEvent(new MouseEvent("pointermove", { bubbles: true }));
   options()[2].dispatchEvent(new MouseEvent("pointermove", { bubbles: true }));

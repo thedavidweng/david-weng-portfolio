@@ -1,21 +1,11 @@
-import {
-  useCallback,
-  useEffect,
-  useEffectEvent,
-  useLayoutEffect,
-  useRef,
-  useState,
-} from "react";
+import { useCallback, useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from "react";
 
 type CategoryGroup = {
   id: string;
   startIndex: number;
 };
 
-export function useCarouselReel(
-  categoryGroups: CategoryGroup[],
-  slideCount: number,
-) {
+export function useCarouselReel(categoryGroups: CategoryGroup[], slideCount: number) {
   const categoryKey = categoryGroups.map((group) => group.id).join("|");
   const viewportRef = useRef<HTMLDivElement | null>(null);
   const slideRefs = useRef<Array<HTMLAnchorElement | null>>([]);
@@ -52,18 +42,14 @@ export function useCarouselReel(
       }
     });
 
-    setActiveIndex((currentIndex) =>
-      currentIndex === closestIndex ? currentIndex : closestIndex,
-    );
+    setActiveIndex((currentIndex) => (currentIndex === closestIndex ? currentIndex : closestIndex));
   }, []);
 
   const scheduleScrollSyncRef = useRef<() => void>(() => {});
 
   const measureSlideOffsets = useCallback(() => {
     slideRefs.current = slideRefs.current.slice(0, slideCount);
-    slideOffsetsRef.current = slideRefs.current.map(
-      (slide) => slide?.offsetLeft ?? 0,
-    );
+    slideOffsetsRef.current = slideRefs.current.map((slide) => slide?.offsetLeft ?? 0);
   }, [slideCount]);
 
   const scrollToIndex = useCallback(
@@ -71,8 +57,7 @@ export function useCarouselReel(
       const viewport = viewportRef.current;
       const clampedIndex = Math.max(0, Math.min(index, slideCount - 1));
       const slide = slideRefs.current[clampedIndex];
-      const targetOffset =
-        slideOffsetsRef.current[clampedIndex] ?? slide?.offsetLeft ?? 0;
+      const targetOffset = slideOffsetsRef.current[clampedIndex] ?? slide?.offsetLeft ?? 0;
 
       if (!viewport || !slide) {
         return;
@@ -159,9 +144,7 @@ export function useCarouselReel(
 
   const scrollToCategory = useCallback(
     (categoryId: string) => {
-      const nextCategory = categoryGroups.find(
-        (group) => group.id === categoryId,
-      );
+      const nextCategory = categoryGroups.find((group) => group.id === categoryId);
 
       if (!nextCategory) {
         return;

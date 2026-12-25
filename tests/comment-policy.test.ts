@@ -15,7 +15,7 @@ const ALLOWED_COMMENT_UNITS: Record<string, number> = {
   "src/styles/font-fallbacks.css": 1,
 };
 
-const DIRECTIVE_PATTERN = /^\/\/\/|@ts-expect-error|oxlint-disable|@license/;
+const DIRECTIVE_PATTERN = /^\/\/\/|@ts-expect-error|eslint-disable|@license/;
 
 function listSourceFiles(): string[] {
   return SCAN_DIRS.flatMap((dir) =>

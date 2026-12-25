@@ -1,10 +1,6 @@
 import { projects } from "@/content/projects";
 import { buildCarouselProjects, buildSoftwareSlide } from "@/lib/build-carousel-projects";
-import {
-  buildProjectCategoryGroups,
-  getCategoryBySnap,
-  orderProjectsByCategory
-} from "@/lib/project-carousel";
+import { buildProjectCategoryGroups, getCategoryBySnap, orderProjectsByCategory } from "@/lib/project-carousel";
 
 const orderedProjects = orderProjectsByCategory(buildCarouselProjects(projects));
 
@@ -20,16 +16,8 @@ describe("project carousel grouping", () => {
   test("orders the homepage project rail by explicit category sequence without an all bucket", () => {
     const groups = buildProjectCategoryGroups(orderedProjects, "en");
 
-    expect(groups.map((group) => group.id)).toEqual([
-      "Client",
-      "Film",
-      "Video"
-    ]);
-    expect(groups.map((group) => group.label)).toEqual([
-      "Client",
-      "Film",
-      "Video"
-    ]);
+    expect(groups.map((group) => group.id)).toEqual(["Client", "Film", "Video"]);
+    expect(groups.map((group) => group.label)).toEqual(["Client", "Film", "Video"]);
     expect(orderedProjects.map((project) => project.category.en)).toEqual([
       "Client",
       "Client",
@@ -38,7 +26,7 @@ describe("project carousel grouping", () => {
       "Film",
       "Film",
       "Video",
-      "Video"
+      "Video",
     ]);
   });
 

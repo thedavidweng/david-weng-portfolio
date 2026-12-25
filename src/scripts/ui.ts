@@ -12,7 +12,7 @@ export function initCopyButtons() {
     const label = button.querySelector("span")!;
     const idle = label.textContent;
     let timer = 0;
-    button.addEventListener("click", async () => {
+    const copy = async () => {
       if (!(await copyText(button.dataset.copy!))) return;
       clearTimeout(timer);
       button.dataset.copied = "";
@@ -21,7 +21,8 @@ export function initCopyButtons() {
         delete button.dataset.copied;
         label.textContent = idle;
       }, 1600);
-    });
+    };
+    button.addEventListener("click", () => void copy());
   }
 }
 

@@ -1,10 +1,10 @@
-import type { ProjectItem } from "@/types/content";
-import { localized } from "@/lib/i18n";
-import { beatyBiodiversityMuseumArchive } from "@/content/archives/beaty-biodiversity-museum";
 import { bcAiEcosystemArchive } from "@/content/archives/bc-ai-ecosystem";
+import { beatyBiodiversityMuseumArchive } from "@/content/archives/beaty-biodiversity-museum";
 import { theUpgradeAiArchive } from "@/content/archives/theupgrade-ai";
 import { fraudFilmDetails, gourdFilmDetails, thePillsFilmDetails } from "@/content/film-data";
 import { getArchiveCoverItem, getArchiveFilePath } from "@/lib/archives";
+import { localized } from "@/lib/i18n";
+import type { ProjectItem } from "@/types/content";
 
 const beatyCover = getArchiveCoverItem(beatyBiodiversityMuseumArchive);
 const bcAiCover = getArchiveCoverItem(bcAiEcosystemArchive);
@@ -26,30 +26,26 @@ export const projects: ProjectItem[] = [
     coverImage: beatyCover
       ? getArchiveFilePath("beaty-biodiversity-museum", beatyCover.file)
       : "/projects/client-work/beaty-biodiversity-museum/report/legacy-annual-report.jpeg",
-    coverAlt: beatyCover?.title ?? localized(
-      "Cover preview of the Beaty museum archive collection",
-      "Beaty 博物馆档案集合封面预览"
-    ),
+    coverAlt:
+      beatyCover?.title ??
+      localized("Cover preview of the Beaty museum archive collection", "Beaty 博物馆档案集合封面预览"),
     teaser: localized(
       "Booklet, signage, report, and video work for the Beaty Biodiversity Museum.",
-      "为 Beaty Biodiversity Museum 制作的册页、导视、报告与视频。"
+      "为 Beaty Biodiversity Museum 制作的册页、导视、报告与视频。",
     ),
     summary: localized(
       "Booklets, signage, annual report layouts, and video work created for the Beaty Biodiversity Museum.",
-      "为 Beaty Biodiversity Museum 制作的手册、标识、年度报告版式与视频。"
+      "为 Beaty Biodiversity Museum 制作的手册、标识、年度报告版式与视频。",
     ),
-    roles: localized(
-      ["Graphic Design", "Editorial Layout"],
-      ["平面设计", "编辑版式"]
-    ),
+    roles: localized(["Graphic Design", "Editorial Layout"], ["平面设计", "编辑版式"]),
     highlights: localized([], []),
     externalLinks: [
       {
         label: localized("Web Version", "网页版"),
-        href: "https://beatymuseum.sites.olt.ubc.ca/files/2023/09/Beaty-Museum-Annual-Report-2022-2023_compressed.pdf"
-      }
+        href: "https://beatymuseum.sites.olt.ubc.ca/files/2023/09/Beaty-Museum-Annual-Report-2022-2023_compressed.pdf",
+      },
     ],
-    media: []
+    media: [],
   },
   {
     slug: "fraud",
@@ -67,26 +63,26 @@ export const projects: ProjectItem[] = [
     coverAlt: localized("FRAÜD cover frame", "《信途》封面画面"),
     teaser: localized(
       "Short drama about debt, manipulation, and fraud among international students.",
-      "围绕债务、操控与国际学生欺诈展开的剧情短片。"
+      "围绕债务、操控与国际学生欺诈展开的剧情短片。",
     ),
     summary: localized(
       "Facing debt and manipulation from their senior in academia, two international students are pushed toward financial fraud and the fallout that follows.",
-      "面对学术体系中学姐的债务压迫与操控，两名国际学生一步步被推向金融欺诈，以及随之而来的后果。"
+      "面对学术体系中学姐的债务压迫与操控，两名国际学生一步步被推向金融欺诈，以及随之而来的后果。",
     ),
     roles: localized(["Direction", "Writing", "Editing"], ["导演", "编剧", "剪辑"]),
     highlights: localized(
       [
         "Builds pressure through academic debt, coercion, and social precarity rather than spectacle.",
-        "Holds the moral tension close to the characters through a concentrated short-film runtime."
+        "Holds the moral tension close to the characters through a concentrated short-film runtime.",
       ],
-      ["不是靠奇观，而是通过债务、操控与现实处境逐步积累压力。", "在短片长度内把道德困境紧贴角色展开。"]
+      ["不是靠奇观，而是通过债务、操控与现实处境逐步积累压力。", "在短片长度内把道德困境紧贴角色展开。"],
     ),
     externalLinks: [
       { label: localized("IMDb", "IMDb"), href: "https://www.imdb.com/title/tt32035504/" },
       { label: localized("Douban", "豆瓣"), href: "https://movie.douban.com/subject/36934977/" },
-      { label: localized("FilmFreeway", "FilmFreeway"), href: "https://filmfreeway.com/fraudmovie" }
+      { label: localized("FilmFreeway", "FilmFreeway"), href: "https://filmfreeway.com/fraudmovie" },
     ],
-    media: []
+    media: [],
   },
   {
     slug: "the-pills",
@@ -104,26 +100,26 @@ export const projects: ProjectItem[] = [
     coverAlt: localized("The Pills cover frame", "《药丸》封面画面"),
     teaser: localized(
       "Short horror microfilm built around a medicine-fueled nightmare setup.",
-      "围绕药物失控设定展开的惊悚微电影。"
+      "围绕药物失控设定展开的惊悚微电影。",
     ),
     summary: localized(
       "When his medication stops working, a man in a dental office is unexpectedly tormented by terrifying hallucinations.",
-      "以类型片氛围、压缩式悬念推进与紧凑视觉叙事为核心的惊悚微电影。"
+      "以类型片氛围、压缩式悬念推进与紧凑视觉叙事为核心的惊悚微电影。",
     ),
     roles: localized(["Direction", "Writing", "Editing"], ["导演", "编剧", "剪辑"]),
     highlights: localized(
       [
         "Uses a compressed runtime to establish dread quickly through genre framing.",
-        "Builds its horror tone around the bodily unease of a routine clinic visit."
+        "Builds its horror tone around the bodily unease of a routine clinic visit.",
       ],
-      ["在极短时长内快速建立惊悚气氛。", "把恐惧感建立在日常诊所场景与身体不适之上。"]
+      ["在极短时长内快速建立惊悚气氛。", "把恐惧感建立在日常诊所场景与身体不适之上。"],
     ),
     externalLinks: [
       { label: localized("IMDb", "IMDb"), href: "https://www.imdb.com/title/tt35674862/" },
       { label: localized("Douban", "豆瓣"), href: "https://movie.douban.com/subject/37235581/" },
-      { label: localized("FilmFreeway", "FilmFreeway"), href: "https://filmfreeway.com/thepillsmovie" }
+      { label: localized("FilmFreeway", "FilmFreeway"), href: "https://filmfreeway.com/thepillsmovie" },
     ],
-    media: []
+    media: [],
   },
   {
     slug: "gourd",
@@ -141,11 +137,11 @@ export const projects: ProjectItem[] = [
     coverAlt: localized("Frame from Gourd", "《清兵卫》剧照"),
     teaser: localized(
       "Early short film project centered on a young ensemble and a spare, atmospheric setup.",
-      "早期短片项目，以年轻群像和克制氛围为核心。"
+      "早期短片项目，以年轻群像和克制氛围为核心。",
     ),
     summary: localized(
       'A short film made in high school, loosely adapted from "The Artist" by Shiga Naoya.',
-      "高中拍摄的微电影，松散地改编自志贺直哉《清兵卫和葫芦》"
+      "高中拍摄的微电影，松散地改编自志贺直哉《清兵卫和葫芦》",
     ),
     detailSummary: localized(
       [
@@ -153,32 +149,32 @@ export const projects: ProjectItem[] = [
         {
           type: "link",
           text: "The Artist",
-          href: "https://en.wikisource.org/wiki/Modern_Japanese_Stories/The_Artist"
+          href: "https://en.wikisource.org/wiki/Modern_Japanese_Stories/The_Artist",
         },
-        { type: "text", text: '" by Shiga Naoya.' }
+        { type: "text", text: '" by Shiga Naoya.' },
       ],
       [
         { type: "text", text: "高中拍摄的微电影，松散地改编自志贺直哉" },
         {
           type: "link",
           text: "《清兵卫和葫芦》",
-          href: "https://ja.wikipedia.org/wiki/%E6%B8%85%E5%85%B5%E8%A1%9B%E3%81%A8%E7%93%A2%E7%AE%AA"
-        }
-      ]
+          href: "https://ja.wikipedia.org/wiki/%E6%B8%85%E5%85%B5%E8%A1%9B%E3%81%A8%E7%93%A2%E7%AE%AA",
+        },
+      ],
     ),
     roles: localized(["Direction", "Writing", "Editing"], ["导演", "编剧", "剪辑"]),
     highlights: localized(
       [
         "Spare mise-en-scène, foregrounding performance and atmosphere.",
-        "An earlier piece, before the later festival short films."
+        "An earlier piece, before the later festival short films.",
       ],
-      ["克制的场面调度，注意力集中在表演与气氛上。", "更早期的作品，拍于后续电影节短片之前。"]
+      ["克制的场面调度，注意力集中在表演与气氛上。", "更早期的作品，拍于后续电影节短片之前。"],
     ),
     externalLinks: [
       { label: localized("IMDb", "IMDb"), href: "https://www.imdb.com/title/tt35677249/" },
-      { label: localized("FilmFreeway", "FilmFreeway"), href: "https://filmfreeway.com/GOURD" }
+      { label: localized("FilmFreeway", "FilmFreeway"), href: "https://filmfreeway.com/GOURD" },
     ],
-    media: []
+    media: [],
   },
   {
     slug: "commissioned-video-work",
@@ -193,25 +189,16 @@ export const projects: ProjectItem[] = [
     coverLabel: localized("Event recaps & promo edits", "活动回顾与宣传剪辑"),
     coverPalette: ["#0a0d14", "#24324f", "#dae7ff"],
     coverImage: "/projects/film-video/video/youtube-WlLGuSej0Yg.avif",
-    coverAlt: localized(
-      "Commissioned video archive cover",
-      "委托视频档案封面"
-    ),
-    teaser: localized(
-      "Video projects created on commission.",
-      "受委托制作的视频项目。"
-    ),
+    coverAlt: localized("Commissioned video archive cover", "委托视频档案封面"),
+    teaser: localized("Video projects created on commission.", "受委托制作的视频项目。"),
     summary: localized(
       "Video projects created on commission: event recaps, promotional content, and more.",
-      "受委托制作的视频项目，包括活动回顾、宣传内容等。"
+      "受委托制作的视频项目，包括活动回顾、宣传内容等。",
     ),
-    roles: localized(
-      ["Video Editing", "Motion Graphics"],
-      ["视频剪辑", "动态图形"]
-    ),
+    roles: localized(["Video Editing", "Motion Graphics"], ["视频剪辑", "动态图形"]),
     highlights: localized([], []),
     externalLinks: [],
-    media: []
+    media: [],
   },
   {
     slug: "personal-video-projects",
@@ -226,25 +213,19 @@ export const projects: ProjectItem[] = [
     coverLabel: localized("Campaign edits & short experiments", "宣传剪辑与短片实验"),
     coverPalette: ["#0e1014", "#2b3d5d", "#d8e3f8"],
     coverImage: "/projects/personal-video/video/persona-5-style-campaign-video-cover.avif",
-    coverAlt: localized(
-      "Personal video archive cover",
-      "个人视频档案封面"
-    ),
+    coverAlt: localized("Personal video archive cover", "个人视频档案封面"),
     teaser: localized(
       "Personal video work: campaign edits, short films, and experiments.",
-      "个人视频作品，包括宣传片剪辑、短片与实验性项目。"
+      "个人视频作品，包括宣传片剪辑、短片与实验性项目。",
     ),
     summary: localized(
       "Personal video projects, from stylized campaign edits to short-form experiments.",
-      "个人视频项目，从风格化宣传片剪辑到短片实验。"
+      "个人视频项目，从风格化宣传片剪辑到短片实验。",
     ),
-    roles: localized(
-      ["Video Editing", "Concept Development"],
-      ["视频剪辑", "概念开发"]
-    ),
+    roles: localized(["Video Editing", "Concept Development"], ["视频剪辑", "概念开发"]),
     highlights: localized([], []),
     externalLinks: [],
-    media: []
+    media: [],
   },
   {
     slug: "designs-for-bc-ai-ecosystem",
@@ -261,25 +242,21 @@ export const projects: ProjectItem[] = [
     coverImage: bcAiCover
       ? getArchiveFilePath(bcAiEcosystemArchive.group, bcAiCover.file)
       : "/projects/client-work/bc-ai-ecosystem/covers/legacy-portfolio.png",
-    coverAlt: bcAiCover?.title ?? localized(
-      "Preview image for the BC plus AI Ecosystem archive collection",
-      "BC + AI Ecosystem 档案集合预览图"
-    ),
+    coverAlt:
+      bcAiCover?.title ??
+      localized("Preview image for the BC plus AI Ecosystem archive collection", "BC + AI Ecosystem 档案集合预览图"),
     teaser: localized(
       "Social graphics, slides, event photos, and design work for BC + AI Ecosystem.",
-      "为 BC + AI Ecosystem 制作的社交图片、幻灯片、活动照片与设计作品。"
+      "为 BC + AI Ecosystem 制作的社交图片、幻灯片、活动照片与设计作品。",
     ),
     summary: localized(
       "Design work for BC + AI Ecosystem: meetup graphics, presentation slides, social assets, and event documentation.",
-      "BC + AI Ecosystem 的设计工作，包括线下聚会视觉、演示文稿、社交图片与活动记录。"
+      "BC + AI Ecosystem 的设计工作，包括线下聚会视觉、演示文稿、社交图片与活动记录。",
     ),
-    roles: localized(
-      ["Graphic Design", "Visual System"],
-      ["平面设计", "视觉系统"]
-    ),
+    roles: localized(["Graphic Design", "Visual System"], ["平面设计", "视觉系统"]),
     highlights: localized([], []),
     externalLinks: [],
-    media: []
+    media: [],
   },
   {
     slug: "designs-for-theupgrade-ai",
@@ -296,24 +273,20 @@ export const projects: ProjectItem[] = [
     coverImage: theUpgradeCover
       ? getArchiveFilePath(theUpgradeAiArchive.group, theUpgradeCover.file)
       : "/projects/client-work/theupgrade-ai/covers/meet-our-team.png",
-    coverAlt: theUpgradeCover?.title ?? localized(
-      "Preview image for TheUpgrade.AI archive collection",
-      "TheUpgrade.AI 档案集合预览图"
-    ),
+    coverAlt:
+      theUpgradeCover?.title ??
+      localized("Preview image for TheUpgrade.AI archive collection", "TheUpgrade.AI 档案集合预览图"),
     teaser: localized(
       "Posters, social graphics, and brand visuals for TheUpgrade.AI.",
-      "为 TheUpgrade.AI 制作的海报、社交图片与品牌视觉。"
+      "为 TheUpgrade.AI 制作的海报、社交图片与品牌视觉。",
     ),
     summary: localized(
       "Visual work for TheUpgrade.AI: posters, social graphics, and branded launch materials.",
-      "TheUpgrade.AI 的视觉设计，包括海报、社交图片与品牌发布物料。"
+      "TheUpgrade.AI 的视觉设计，包括海报、社交图片与品牌发布物料。",
     ),
-    roles: localized(
-      ["Graphic Design", "Content Design"],
-      ["平面设计", "内容设计"]
-    ),
+    roles: localized(["Graphic Design", "Content Design"], ["平面设计", "内容设计"]),
     highlights: localized([], []),
     externalLinks: [],
-    media: []
-  }
+    media: [],
+  },
 ];

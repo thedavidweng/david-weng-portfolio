@@ -9,10 +9,10 @@ test("resolves supported locales and rejects unknown locale codes", () => {
     getLocalizedText(
       {
         en: "What I Do",
-        zh: "我能做什么"
+        zh: "我能做什么",
       },
-      "zh"
-    )
+      "zh",
+    ),
   ).toBe("我能做什么");
   expect(getProjectBySlug("missing-project-slug")).toBeUndefined();
   expect(getProjectBySlug("fraud")?.title.zh).toBeTruthy();
@@ -53,39 +53,47 @@ test("beaty archive hydrates linked static works and YouTube video thumbnails fr
       "/projects/client-work/beaty-biodiversity-museum/video/youtube-HaaFUnupWOM.avif",
       "/projects/client-work/beaty-biodiversity-museum/video/youtube-hAw-MQBdgIk.avif",
       "/projects/client-work/beaty-biodiversity-museum/video/youtube-wELwGJ1fM50.avif",
-      "/projects/client-work/beaty-biodiversity-museum/video/youtube-wwMFyMqo19M.avif"
-    ])
+      "/projects/client-work/beaty-biodiversity-museum/video/youtube-wwMFyMqo19M.avif",
+    ]),
   );
   expect(videoItems.map((item) => item.href)).toEqual(
     expect.arrayContaining([
       "https://youtu.be/HaaFUnupWOM",
       "https://youtu.be/hAw-MQBdgIk",
       "https://youtu.be/wELwGJ1fM50",
-      "https://youtu.be/wwMFyMqo19M"
-    ])
+      "https://youtu.be/wwMFyMqo19M",
+    ]),
   );
   expect(videoItems.find((item) => item.href === "https://youtu.be/HaaFUnupWOM")?.title.en).toBe(
-    "Tulip tree | Liriodendron tulipifera"
+    "Tulip tree | Liriodendron tulipifera",
   );
   expect(videoItems.find((item) => item.href === "https://youtu.be/HaaFUnupWOM")?.description.en).toBe(
-    "Martin Henry shows how to identify different species of trees around UBC."
+    "Martin Henry shows how to identify different species of trees around UBC.",
   );
   expect(videoItems.find((item) => item.href === "https://youtu.be/hAw-MQBdgIk")?.title.en).toBe(
-    "Apicomplexans - Ina Na | Researchers Revealed - UBC"
+    "Apicomplexans - Ina Na | Researchers Revealed - UBC",
   );
   expect(videoItems.find((item) => item.href === "https://youtu.be/wELwGJ1fM50")?.title.en).toBe(
-    "Jacelyn Shu - Visual Communication | Researchers Revealed, Beaty Biodiversity Museum, UBC"
+    "Jacelyn Shu - Visual Communication | Researchers Revealed, Beaty Biodiversity Museum, UBC",
   );
   expect(videoItems.find((item) => item.href === "https://youtu.be/wwMFyMqo19M")?.description.en).toBe(
-    "Find out how a natural history collection is digitized at the Beaty Biodiversity Museum, including 3D scanning and collection database work."
+    "Find out how a natural history collection is digitized at the Beaty Biodiversity Museum, including 3D scanning and collection database work.",
   );
-  expect(staticItems.some((item) => item.src === "/projects/client-work/beaty-biodiversity-museum/booklet/beaty-visitor-guide-cn.avif")).toBe(true);
-  expect(staticItems.find((item) => item.src === "/projects/client-work/beaty-biodiversity-museum/booklet/beaty-visitor-guide-cn.avif")?.href).toBe(
-    "https://explore.beatymuseum.ubc.ca/assets/guides/visitorguide-CN.pdf"
-  );
-  expect(staticItems.find((item) => item.src === "/projects/client-work/beaty-biodiversity-museum/report/beaty-annual-report-spread.avif")?.href).toBe(
-    "https://beatymuseum.sites.olt.ubc.ca/files/2023/09/Beaty-Museum-Annual-Report-2022-2023_compressed.pdf"
-  );
+  expect(
+    staticItems.some(
+      (item) => item.src === "/projects/client-work/beaty-biodiversity-museum/booklet/beaty-visitor-guide-cn.avif",
+    ),
+  ).toBe(true);
+  expect(
+    staticItems.find(
+      (item) => item.src === "/projects/client-work/beaty-biodiversity-museum/booklet/beaty-visitor-guide-cn.avif",
+    )?.href,
+  ).toBe("https://explore.beatymuseum.ubc.ca/assets/guides/visitorguide-CN.pdf");
+  expect(
+    staticItems.find(
+      (item) => item.src === "/projects/client-work/beaty-biodiversity-museum/report/beaty-annual-report-spread.avif",
+    )?.href,
+  ).toBe("https://beatymuseum.sites.olt.ubc.ca/files/2023/09/Beaty-Museum-Annual-Report-2022-2023_compressed.pdf");
   expect(project.summary.zh).toBe("为 Beaty Biodiversity Museum 制作的手册、标识、年度报告版式与视频。");
 });
 
@@ -134,11 +142,11 @@ test("adds dedicated commissioned and personal video archive projects with norma
   expect(commissioned.media.map((item) => item.src)).toEqual(
     expect.arrayContaining([
       "/projects/film-video/video/youtube-WlLGuSej0Yg.avif",
-      "/projects/film-video/video/youtube-sn_P6wawBLk.avif"
-    ])
+      "/projects/film-video/video/youtube-sn_P6wawBLk.avif",
+    ]),
   );
   expect(commissioned.media.find((item) => item.href === "https://youtu.be/WlLGuSej0Yg")?.title.en).toBe(
-    "Notion 繁體中文版發布會 Traditional Chinese Launch Party"
+    "Notion 繁體中文版發布會 Traditional Chinese Launch Party",
   );
   expect(commissioned.media.find((item) => item.href === "https://youtu.be/sn_P6wawBLk")?.title.en).toBe("Iris's Lain");
 
@@ -151,8 +159,8 @@ test("adds dedicated commissioned and personal video archive projects with norma
     expect.arrayContaining([
       "https://youtu.be/kdPPnUPtH-E",
       "https://youtu.be/i64iXe_CPfw/",
-      "https://youtu.be/t9Si3THY5OU"
-    ])
+      "https://youtu.be/t9Si3THY5OU",
+    ]),
   );
 
   expect(fraud.coverImage).toBe("/projects/film-video/film/fraud/cover.avif");

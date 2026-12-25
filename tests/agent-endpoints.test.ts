@@ -1,7 +1,7 @@
 import { projects } from "@/content/projects";
-import { buildAgentEndpointPayload, buildAgentData } from "@/lib/agent-content";
-import { generateIndexMd, generateLlmsFull } from "@/lib/site-markdown";
+import { buildAgentData, buildAgentEndpointPayload } from "@/lib/agent-content";
 import { generateLlmsTxt } from "@/lib/llms-txt";
+import { generateIndexMd, generateLlmsFull } from "@/lib/site-markdown";
 import { GET as getAgent } from "@/src/pages/agent";
 import { GET as getLlmsTxt } from "@/src/pages/llms.txt";
 
@@ -15,9 +15,7 @@ test("agent payload and locale data include every project in both languages", ()
   expect(payload.locales.zh.projects).toHaveLength(projects.length);
   expect(payload.locales.en.identity.name).toBe("David Weng");
   expect(payload.locales.zh.identity.roles.length).toBeGreaterThan(0);
-  expect(payload.locales.en.meta.endpoints.map((endpoint) => endpoint.url)).toContain(
-    "https://davidweng.eu.org/agent"
-  );
+  expect(payload.locales.en.meta.endpoints.map((endpoint) => endpoint.url)).toContain("https://davidweng.eu.org/agent");
 
   expect(english.projects).toHaveLength(projects.length);
   expect(english.identity.name).toBe("David Weng");

@@ -47,5 +47,3 @@ export function toLocalePath(pathname: string, locale: Locale): string {
 
   return normalized.startsWith("/zh/") ? normalized.replace(/^\/zh/, "") : normalized;
 }
-
-

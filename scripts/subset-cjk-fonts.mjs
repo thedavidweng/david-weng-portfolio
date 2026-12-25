@@ -1,6 +1,7 @@
-import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
-import { isMainThread, parentPort, Worker, workerData } from "node:worker_threads";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
+import { isMainThread, parentPort, Worker, workerData } from "node:worker_threads";
+
 import subsetFont from "subset-font";
 
 const ROOT = process.cwd();
@@ -35,7 +36,12 @@ function collectText() {
 
     for (const entry of entries) {
       if (!entry.isFile() || !SCAN_EXTENSIONS.has(entry.name.slice(entry.name.lastIndexOf(".")))) continue;
-      if (relative(absoluteDir, entry.parentPath).split(/[\\/]/).some((part) => ["node_modules", "dist", ".git"].includes(part))) continue;
+      if (
+        relative(absoluteDir, entry.parentPath)
+          .split(/[\\/]/)
+          .some((part) => ["node_modules", "dist", ".git"].includes(part))
+      )
+        continue;
       const source = readFileSync(join(entry.parentPath, entry.name), "utf8");
       for (const match of source.matchAll(CJK_RE)) chars.add(match[0]);
     }
@@ -49,7 +55,8 @@ async function subsetFontFile(name, text) {
   const outputPath = join(OUTPUT_DIR, name);
   const input = readFileSync(inputPath);
   const output = await subsetFont(input, text, { targetFormat: "woff2" });
-  if (!existsSync(outputPath) || Buffer.compare(output, readFileSync(outputPath)) !== 0) writeFileSync(outputPath, output);
+  if (!existsSync(outputPath) || Buffer.compare(output, readFileSync(outputPath)) !== 0)
+    writeFileSync(outputPath, output);
   return `  ${relative(ROOT, outputPath)}  ${(input.length / 1024).toFixed(0)}KB → ${(output.length / 1024).toFixed(0)}KB  (${text.length} code points)`;
 }
 

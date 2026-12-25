@@ -23,7 +23,7 @@ export function PortfolioImage({
   priority,
   sizes,
   src,
-  width
+  width,
 }: PortfolioImageProps) {
   const resolvedLoading = priority ? "eager" : (loading ?? "lazy");
   const srcset = buildSrcset(src, width);

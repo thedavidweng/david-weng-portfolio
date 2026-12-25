@@ -24,7 +24,7 @@ Tests exercise rendered pages, interactions, and generated responses. Verify dep
 
 ```bash
 bun run test
-bun run lint:check
+bun run lint
 bun run typecheck
 bun run build
 ```

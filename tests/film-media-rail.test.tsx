@@ -1,5 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+
 import { projectDetailContent } from "@/content/project-detail";
 import { getProjectBySlug } from "@/lib/projects";
 import { FilmMediaRail } from "@/src/islands/FilmMediaRail";
@@ -12,7 +13,7 @@ const filmRailProps = {
   previewDialogLabel: projectDetailContent.previewDialogLabel,
   previewLabel: projectDetailContent.previewLabel,
   railClassName: "project-film__stills-rail",
-  sizes: "(max-width: 760px) 80vw, 34vw"
+  sizes: "(max-width: 760px) 80vw, 34vw",
 };
 
 test("film media rail opens previews and cycles across stills", async () => {
@@ -33,8 +34,8 @@ test("film media rail opens previews and cycles across stills", async () => {
 
   await user.click(
     screen.getByRole("button", {
-      name: new RegExp(`Preview ${firstStill.title.en}`, "i")
-    })
+      name: new RegExp(`Preview ${firstStill.title.en}`, "i"),
+    }),
   );
 
   const lightbox = await screen.findByRole("dialog", { name: /image preview/i });
@@ -65,7 +66,7 @@ test("film media rail ignores non-image items when building previews", () => {
           type: "video",
           title: { en: "Behind the scenes", zh: "幕后" },
           description: { en: "", zh: "" },
-          href: "https://www.youtube.com/watch?v=example"
+          href: "https://www.youtube.com/watch?v=example",
         },
         {
           type: "image",
@@ -73,10 +74,10 @@ test("film media rail ignores non-image items when building previews", () => {
           description: { en: "", zh: "" },
           src: "/projects/film/poster-frame.jpg",
           width: 1000,
-          height: 1500
-        }
+          height: 1500,
+        },
       ]}
-    />
+    />,
   );
 
   expect(screen.getAllByRole("button", { name: /preview/i })).toHaveLength(1);

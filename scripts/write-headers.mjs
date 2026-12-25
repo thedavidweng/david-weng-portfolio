@@ -1,5 +1,6 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+
 import { aliasSitemapXml } from "./sitemap-alias.mjs";
 
 const distDir = join(process.cwd(), ".cloudflare/output/v1/workers/default/assets");

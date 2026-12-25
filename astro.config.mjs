@@ -1,7 +1,8 @@
-import { defineConfig } from "astro/config";
 import cloudflare from "@astrojs/cloudflare";
 import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
+import { defineConfig } from "astro/config";
+
 import { SITE_URL } from "./lib/site-config.ts";
 
 const vitest = process.env.VITEST === "true";
@@ -23,18 +24,18 @@ export default defineConfig({
     sitemap({
       i18n: {
         defaultLocale: "en",
-        locales: { en: "en", zh: "zh" }
+        locales: { en: "en", zh: "zh" },
       },
-      filter: (page) => !page.endsWith(".md") && page !== "/agent"
-    })
+      filter: (page) => !page.endsWith(".md") && page !== "/agent",
+    }),
   ],
   compressHTML: true,
   build: {
-    inlineStylesheets: "auto"
+    inlineStylesheets: "auto",
   },
   vite: {
     resolve: {
-      alias: { "@": new URL("./", import.meta.url).pathname }
-    }
-  }
+      alias: { "@": new URL("./", import.meta.url).pathname },
+    },
+  },
 });

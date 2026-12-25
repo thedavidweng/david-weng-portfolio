@@ -1,6 +1,6 @@
-import type { Locale, ProjectItem } from "@/types/content";
-import { SITE_URL } from "@/lib/site-config";
 import { getLocalizedText, getProjectPath } from "@/lib/i18n";
+import { SITE_URL } from "@/lib/site-config";
+import type { Locale, ProjectItem } from "@/types/content";
 
 export function generateProjectMd(project: ProjectItem, locale: Locale): string {
   return `# ${getLocalizedText(project.title, locale)}

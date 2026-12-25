@@ -45,7 +45,10 @@ figcaption.stems__bar {
   padding: 1.5rem;
   border: 1px solid var(--line);
   background: var(--surface);
-  transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.3s cubic-bezier(0.2, 0, 0, 1), border-color 0.3s cubic-bezier(0.2, 0, 0, 1);
+  transition:
+    transform 0.3s cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 0.3s cubic-bezier(0.2, 0, 0, 1),
+    border-color 0.3s cubic-bezier(0.2, 0, 0, 1);
 }
 .frame-card::before {
   position: absolute;
@@ -66,7 +69,9 @@ figcaption.stems__bar {
   border-right: 1.5px solid var(--accent);
   opacity: 0;
   transform: translate(-4px, 4px);
-  transition: opacity var(--ease), transform var(--ease);
+  transition:
+    opacity var(--ease),
+    transform var(--ease);
   content: "";
 }
 .frame-card:has(.frame-card__link:focus-visible) {
@@ -80,7 +85,7 @@ figcaption.stems__bar {
     transform: translateY(-2px);
   }
   .frame-card:has(.frame-card__link):hover::before,
-.frame-card:has(.frame-card__link):hover::after {
+  .frame-card:has(.frame-card__link):hover::after {
     opacity: 1;
   }
   .frame-card:has(.frame-card__link):hover::after {
@@ -427,7 +432,9 @@ figcaption.monitor__bar {
   text-decoration: underline;
   text-decoration-color: var(--line-strong);
   text-underline-offset: 0.25em;
-  transition: color var(--ease), text-decoration-color var(--ease);
+  transition:
+    color var(--ease),
+    text-decoration-color var(--ease);
 }
 @media (hover: hover) {
   .terminal__list li:hover {
@@ -443,7 +450,7 @@ figcaption.monitor__bar {
     opacity: 1;
   }
   .upstream__item:hover .upstream__repo,
-.more-link a:hover {
+  .more-link a:hover {
     color: var(--accent);
   }
 }
@@ -460,7 +467,7 @@ figcaption.monitor__bar {
 }
 @media (max-width: 760px) {
   .frame-card,
-.frame-grid--thirds > * {
+  .frame-grid--thirds > * {
     grid-column: 1 / -1;
   }
   .stat-row {

@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
-import { generateLlmsFull } from "@/lib/site-markdown";
+
 import { textResponse } from "@/lib/responses";
+import { generateLlmsFull } from "@/lib/site-markdown";
 
 export const prerender = true;
 
