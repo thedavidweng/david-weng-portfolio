@@ -69,7 +69,7 @@ async function inspectZoneRules() {
   console.log(`bot_management.fight_mode: ${botManagement?.fight_mode}`);
 
   const ruleset = await cfGet(`/zones/${ZONE_ID}/rulesets/${REDIRECT_RULESET_ID}`);
-  const wwwRule = ruleset?.rules?.find((rule) => String(rule.description ?? "").includes("www.davidweng.eu.org"));
+  const wwwRule = ruleset?.rules?.find((rule) => rule.description === `Redirect ${WWW} to apex`);
 
   if (wwwRule) {
     console.log(`www redirect rule: enabled=${wwwRule.enabled}, action=${wwwRule.action}`);
