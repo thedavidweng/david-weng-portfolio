@@ -117,16 +117,7 @@ export type ProjectItem = {
 };
 
 export type ArchiveItemKind =
-  | "cover"
-  | "poster"
-  | "square"
-  | "slide"
-  | "event-photo"
-  | "thumb"
-  | "booklet"
-  | "signage"
-  | "report"
-  | "video";
+  "cover" | "poster" | "square" | "slide" | "event-photo" | "thumb" | "booklet" | "signage" | "report" | "video";
 
 export type ArchiveItem = {
   file: string;

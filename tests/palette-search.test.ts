@@ -1,11 +1,11 @@
-import { searchPalette, type PaletteEntry } from "@/lib/palette-search";
-import { buildPaletteData, resolveNavHref } from "@/lib/search-index";
+import { type PaletteEntry, searchPalette } from "@/lib/palette-search";
 import { fillTemplate, formatAgo } from "@/lib/relative-time";
+import { buildPaletteData, resolveNavHref } from "@/lib/search-index";
 
 const entries: PaletteEntry[] = [
   { group: "Work", title: "Beaty Studio", hint: "Client · 2024", keywords: "photography" },
   { group: "Software", title: "OpenKara", hint: "Karaoke app", keywords: "Rust" },
-  { group: "Tools", title: "yt-karaoke", hint: "Go CLI" }
+  { group: "Tools", title: "yt-karaoke", hint: "Go CLI" },
 ];
 
 test("an empty query returns every entry in order", () => {

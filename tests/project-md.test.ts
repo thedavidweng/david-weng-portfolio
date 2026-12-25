@@ -1,5 +1,5 @@
-import { getProjectBySlug } from "@/lib/projects";
 import { generateProjectMd } from "@/lib/project-md";
+import { getProjectBySlug } from "@/lib/projects";
 
 test("generateProjectMd renders english project markdown with highlights and canonical link", () => {
   const project = getProjectBySlug("fraud");
@@ -15,7 +15,7 @@ test("generateProjectMd renders english project markdown with highlights and can
   expect(markdown).toContain(`**Year**: ${project.year}`);
   expect(markdown).toContain("## Highlights");
   expect(project.highlights.en[0]).toBeTruthy();
-  expect(markdown).toContain(project.highlights.en[0]!);
+  expect(markdown).toContain(project.highlights.en[0]);
   expect(markdown).toContain("[View full project](https://davidweng.eu.org/projects/fraud)");
 });
 

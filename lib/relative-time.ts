@@ -4,7 +4,7 @@ const units: [Intl.RelativeTimeFormatUnit, number][] = [
   ["week", 604800],
   ["day", 86400],
   ["hour", 3600],
-  ["minute", 60]
+  ["minute", 60],
 ];
 
 export function formatAgo(iso: string, locale: string, now = Date.now()): string {

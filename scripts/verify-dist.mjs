@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const root = process.cwd();
@@ -28,11 +28,23 @@ assert(existsSync(join(root, "astro.config.mjs")), "astro.config.mjs must exist"
 ok("astro.config.mjs present");
 
 const cfConfig = readFileSync(join(root, "cloudflare.config.ts"), "utf8");
-assert(cfConfig.includes('notFoundHandling: "404-page"'), 'cloudflare.config.ts must set assets.notFoundHandling to "404-page"');
-assert(cfConfig.includes('htmlHandling: "auto-trailing-slash"'), 'cloudflare.config.ts must set assets.htmlHandling to "auto-trailing-slash"');
+assert(
+  cfConfig.includes('notFoundHandling: "404-page"'),
+  'cloudflare.config.ts must set assets.notFoundHandling to "404-page"',
+);
+assert(
+  cfConfig.includes('htmlHandling: "auto-trailing-slash"'),
+  'cloudflare.config.ts must set assets.htmlHandling to "auto-trailing-slash"',
+);
 assert(!cfConfig.includes("entrypoint"), "cloudflare.config.ts must use assets-only deploy (no worker entrypoint)");
-assert(!cfConfig.includes("runWorkerFirst"), "cloudflare.config.ts must not set runWorkerFirst (static assets are free/unlimited)");
-assert(!existsSync(join(root, "wrangler.config.ts")), "wrangler.config.ts must not exist (assets-only deploy has no Wrangler bundler config)");
+assert(
+  !cfConfig.includes("runWorkerFirst"),
+  "cloudflare.config.ts must not set runWorkerFirst (static assets are free/unlimited)",
+);
+assert(
+  !existsSync(join(root, "wrangler.config.ts")),
+  "wrangler.config.ts must not exist (assets-only deploy has no Wrangler bundler config)",
+);
 assert(!existsSync(join(root, "wrangler.jsonc")), "wrangler.jsonc must not exist");
 ok("cf Workers static assets config");
 
@@ -45,11 +57,14 @@ assert(headers.includes("/brand/*"), "dist/_headers must cache /brand/*");
 assert(headers.includes("max-age=31536000, immutable"), "dist/_headers must set immutable long cache");
 assert(headers.includes("stale-while-revalidate=86400"), "dist/_headers must set HTML stale-while-revalidate");
 assert(!headers.includes("/projects/*\n"), "dist/_headers must not blanket-cache all /projects/* HTML");
-assert(headers.includes("/projects/fraud/\n  Cache-Control:"), "dist/_headers must pair project HTML paths with cache headers");
+assert(
+  headers.includes("/projects/fraud/\n  Cache-Control:"),
+  "dist/_headers must pair project HTML paths with cache headers",
+);
 ok("dist/_headers cache rules");
 assert(
   headers.includes("/agent\n  Content-Type: application/json; charset=utf-8\n  X-Robots-Tag: noindex"),
-  "dist/_headers must type /agent as JSON and mark it noindex (static endpoints cannot set headers)"
+  "dist/_headers must type /agent as JSON and mark it noindex (static endpoints cannot set headers)",
 );
 ok("dist/_headers /agent content type");
 
@@ -75,11 +90,11 @@ const imagesMissingSrcset = readdirSync(distDir, { recursive: true, encoding: "u
       .filter((tag) => !/\ssrcset=/i.test(tag))
       .map((tag) => tag.match(/\ssrc="([^"]+)"/)?.[1] ?? "")
       .filter((src) => existsSync(join(root, "public", src.replace(/(\.[a-z0-9]+)$/i, "@400w$1"))))
-      .map((src) => `${file}: ${src}`)
+      .map((src) => `${file}: ${src}`),
   );
 assert(
   imagesMissingSrcset.length === 0,
-  `images with responsive variants must ship a srcset:\n  ${imagesMissingSrcset.join("\n  ")}`
+  `images with responsive variants must ship a srcset:\n  ${imagesMissingSrcset.join("\n  ")}`,
 );
 ok("responsive images carry srcset");
 
@@ -89,7 +104,7 @@ const requiredPages = [
   "src/pages/projects/[slug].astro",
   "src/pages/software.astro",
   "src/pages/zh/software.astro",
-  "src/layouts/BaseLayout.astro"
+  "src/layouts/BaseLayout.astro",
 ];
 
 for (const page of requiredPages) {

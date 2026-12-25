@@ -11,7 +11,7 @@ if (typeof window !== "undefined" && !window.matchMedia) {
       removeEventListener: () => undefined,
       addListener: () => undefined,
       removeListener: () => undefined,
-      dispatchEvent: () => false
-    })
+      dispatchEvent: () => false,
+    }),
   });
 }

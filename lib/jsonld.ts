@@ -1,19 +1,13 @@
-import type { Locale, ProjectItem } from "@/types/content";
+import { aboutContent, contactContent, heroContent, servicesContent, siteIdentity } from "@/content/site";
 import { getLocalizedText, getLocalizedValue } from "@/lib/i18n";
-import {
-  siteIdentity,
-  heroContent,
-  servicesContent,
-  contactContent,
-  aboutContent
-} from "@/content/site";
 import { SITE_URL } from "@/lib/site-config";
+import type { Locale, ProjectItem } from "@/types/content";
 
 const socialProfiles = [
   contactContent.linkedinHref,
   contactContent.instagramHref,
   contactContent.githubHref,
-  aboutContent.homepageHref
+  aboutContent.homepageHref,
 ];
 
 export function buildPersonSchema(locale: Locale) {
@@ -34,7 +28,7 @@ export function buildPersonSchema(locale: Locale) {
     worksFor: {
       "@type": "Organization",
       name: siteIdentity.name,
-      url: SITE_URL
+      url: SITE_URL,
     },
     knowsAbout: siteIdentity.knowsAbout,
     hasOfferCatalog: {
@@ -45,10 +39,10 @@ export function buildPersonSchema(locale: Locale) {
         itemOffered: {
           "@type": "Service",
           name: getLocalizedText(s.title, locale),
-          description: getLocalizedText(s.description, locale)
-        }
-      }))
-    }
+          description: getLocalizedText(s.description, locale),
+        },
+      })),
+    },
   };
 }
 
@@ -68,13 +62,13 @@ export function buildOrganizationSchema(locale: Locale) {
     contactPoint: {
       "@type": "ContactPoint",
       email: contactContent.email,
-      contactType: "customer service"
+      contactType: "customer service",
     },
     makesOffer: services.map((s) => ({
       "@type": "Offer",
       name: getLocalizedText(s.title, locale),
-      description: getLocalizedText(s.description, locale)
-    }))
+      description: getLocalizedText(s.description, locale),
+    })),
   };
 }
 
@@ -85,7 +79,7 @@ export function buildWebSiteSchema(locale: Locale) {
     name: siteIdentity.name,
     url: SITE_URL,
     description: getLocalizedText(heroContent.support, locale),
-    inLanguage: ["en", "zh"]
+    inLanguage: ["en", "zh"],
   };
 }
 
@@ -98,10 +92,10 @@ export function buildCreativeWorkSchema(project: ProjectItem, locale: Locale) {
     creator: {
       "@type": "Person",
       name: siteIdentity.fullName,
-      url: SITE_URL
+      url: SITE_URL,
     },
     dateCreated: project.year,
-    keywords: getLocalizedValue(project.roles, locale).join(", ")
+    keywords: getLocalizedValue(project.roles, locale).join(", "),
   };
 
   if (project.coverImage) {

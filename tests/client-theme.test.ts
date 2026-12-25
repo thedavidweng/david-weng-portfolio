@@ -63,7 +63,7 @@ test("toggleTheme reveals the new theme with a circular view transition", async 
   await vi.waitFor(() => expect(root.dataset.themeTransition).toBeUndefined());
   expect(animate).toHaveBeenCalledWith(
     expect.objectContaining({ clipPath: [expect.stringContaining("circle(0px at 10px 20px)"), expect.any(String)] }),
-    expect.objectContaining({ pseudoElement: "::view-transition-new(root)" })
+    expect.objectContaining({ pseudoElement: "::view-transition-new(root)" }),
   );
 });
 

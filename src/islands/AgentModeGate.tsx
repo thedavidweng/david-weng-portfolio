@@ -1,7 +1,8 @@
 import { StrictMode, useEffect } from "react";
 import { createRoot, type Root } from "react-dom/client";
-import type { Locale } from "@/types/content";
+
 import { AgentView } from "@/src/islands/AgentView";
+import type { Locale } from "@/types/content";
 
 /**
  * Module-level singleton ensuring that repeated calls unmount the previous

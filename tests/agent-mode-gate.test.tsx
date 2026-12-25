@@ -1,4 +1,5 @@
 import { render, screen, waitFor } from "@testing-library/react";
+
 import { AgentModeGate } from "@/src/islands/AgentModeGate";
 
 const originalLocation = window.location;
@@ -6,7 +7,7 @@ const originalLocation = window.location;
 function setSearch(search: string) {
   Object.defineProperty(window, "location", {
     configurable: true,
-    value: { ...originalLocation, search }
+    value: { ...originalLocation, search },
   });
 }
 
@@ -17,7 +18,7 @@ beforeEach(() => {
 afterEach(() => {
   Object.defineProperty(window, "location", {
     configurable: true,
-    value: originalLocation
+    value: originalLocation,
   });
   document.getElementById("agent-mode-root")?.remove();
 });

@@ -1,10 +1,17 @@
-import { projects } from "@/content/projects";
 import { projectSectionContent } from "@/content/project-section";
+import { projects } from "@/content/projects";
 import { blogUrl, contactContent, footerContent, navigationItems, paletteContent } from "@/content/site";
 import { repoUrl, resumeHref, softwarePageContent, softwareProjects, softwareTools } from "@/content/software";
-import { getLocaleHomePath, getLocalizedText, getLocalizedValue, getProjectPath, getSoftwarePath, toLocalePath } from "@/lib/i18n";
-import { orderProjectsByCategory } from "@/lib/project-carousel";
+import {
+  getLocaleHomePath,
+  getLocalizedText,
+  getLocalizedValue,
+  getProjectPath,
+  getSoftwarePath,
+  toLocalePath,
+} from "@/lib/i18n";
 import type { PaletteData, PaletteEntry } from "@/lib/palette-search";
+import { orderProjectsByCategory } from "@/lib/project-carousel";
 import { getHostname } from "@/lib/url";
 import type { Locale } from "@/types/content";
 
@@ -24,7 +31,7 @@ export function buildPaletteData(locale: Locale, pathname: string): PaletteData 
     group: t(groups.sections),
     title: t(item.label),
     hint: item.href.startsWith("http") ? getHostname(item.href) : item.href,
-    href: resolveNavHref(item.href, locale)
+    href: resolveNavHref(item.href, locale),
   }));
 
   const work: PaletteEntry[] = orderProjectsByCategory(projects).map((project) => ({
@@ -32,7 +39,7 @@ export function buildPaletteData(locale: Locale, pathname: string): PaletteData 
     title: t(project.title),
     hint: `${t(project.category)} · ${project.year}`,
     keywords: [t(project.teaser), ...getLocalizedValue(project.roles, locale), project.posterWord].join(" "),
-    href: getProjectPath(locale, project.slug)
+    href: getProjectPath(locale, project.slug),
   }));
 
   const software: PaletteEntry[] = softwareProjects.map((project) => ({
@@ -40,7 +47,7 @@ export function buildPaletteData(locale: Locale, pathname: string): PaletteData 
     title: project.repo,
     hint: t(project.description),
     keywords: [project.language, ...getLocalizedValue(project.tags, locale)].join(" "),
-    href: repoUrl(project.repo)
+    href: repoUrl(project.repo),
   }));
 
   const tools: PaletteEntry[] = softwareTools.map((tool) => ({
@@ -48,7 +55,7 @@ export function buildPaletteData(locale: Locale, pathname: string): PaletteData 
     title: tool.repo,
     hint: t(tool.description),
     keywords: "Go CLI",
-    href: repoUrl(tool.repo)
+    href: repoUrl(tool.repo),
   }));
 
   const links: PaletteEntry[] = [
@@ -56,23 +63,28 @@ export function buildPaletteData(locale: Locale, pathname: string): PaletteData 
       group: t(groups.links),
       title: t(projectSectionContent.software.title),
       hint: getSoftwarePath(locale),
-      href: getSoftwarePath(locale)
+      href: getSoftwarePath(locale),
     },
-    { group: t(groups.links), title: t(softwarePageContent.resumeLabel), hint: getHostname(resumeHref), href: resumeHref },
+    {
+      group: t(groups.links),
+      title: t(softwarePageContent.resumeLabel),
+      hint: getHostname(resumeHref),
+      href: resumeHref,
+    },
     { group: t(groups.links), title: t(navigationItems[4].label), hint: getHostname(blogUrl), href: blogUrl },
     {
       group: t(groups.links),
       title: t(actions.language),
       hint: getLocalizedText(footerContent.languageLabel, locale),
-      href: toLocalePath(pathname, otherLocale)
-    }
+      href: toLocalePath(pathname, otherLocale),
+    },
   ];
 
   const social: PaletteEntry[] = contactContent.socials.map((item) => ({
     group: t(groups.social),
     title: item.label,
     hint: getHostname(item.href),
-    href: item.href
+    href: item.href,
   }));
 
   const commands: PaletteEntry[] = [
@@ -82,8 +94,8 @@ export function buildPaletteData(locale: Locale, pathname: string): PaletteData 
       group: t(groups.actions),
       title: t(actions.sendEmail),
       hint: contactContent.email,
-      href: `mailto:${contactContent.email}`
-    }
+      href: `mailto:${contactContent.email}`,
+    },
   ];
 
   return {
@@ -92,8 +104,8 @@ export function buildPaletteData(locale: Locale, pathname: string): PaletteData 
       lightTheme: t(actions.lightTheme),
       darkTheme: t(actions.darkTheme),
       copied: t(actions.copied),
-      empty: t(paletteContent.empty)
+      empty: t(paletteContent.empty),
     },
-    email: contactContent.email
+    email: contactContent.email,
   };
 }

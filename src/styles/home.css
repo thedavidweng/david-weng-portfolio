@@ -93,7 +93,9 @@
   line-height: 0.9;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  transition: color var(--ease), transform var(--ease);
+  transition:
+    color var(--ease),
+    transform var(--ease);
 }
 .project-card:focus-visible .project-card__word {
   color: rgba(var(--accent-rgb), 0.24);
@@ -151,7 +153,9 @@
   line-height: 1.58;
   overflow-wrap: anywhere;
   opacity: 0.94;
-  transition: opacity var(--ease), transform var(--ease);
+  transition:
+    opacity var(--ease),
+    transform var(--ease);
 }
 .project-card:focus-visible .project-card__summary {
   opacity: 1;
@@ -214,7 +218,9 @@
   color: var(--text);
   border-top: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
   box-shadow: none;
-  transition: border-color var(--ease), box-shadow var(--ease);
+  transition:
+    border-color var(--ease),
+    box-shadow var(--ease);
   isolation: isolate;
   border: 0;
   animation: reveal-up 0.8s cubic-bezier(0.19, 1, 0.22, 1) both;
@@ -295,7 +301,10 @@
   background: transparent;
   color: var(--text-soft);
   font-size: 0.875rem;
-  transition: background-color var(--ease), border-color var(--ease), color var(--ease);
+  transition:
+    background-color var(--ease),
+    border-color var(--ease),
+    color var(--ease);
 }
 .filter-chip:focus-visible,
 .reel-nav:focus-visible {
@@ -313,7 +322,7 @@
 }
 @media (hover: hover) {
   .filter-chip:not(.filter-chip--active):hover,
-.reel-nav:not(:disabled):hover {
+  .reel-nav:not(:disabled):hover {
     border-color: var(--line-strong);
     color: var(--text);
   }
@@ -334,7 +343,10 @@
   padding: 1.5rem;
   border: 1px solid var(--line);
   background: var(--surface);
-  transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.3s cubic-bezier(0.2, 0, 0, 1), border-color 0.3s cubic-bezier(0.2, 0, 0, 1);
+  transition:
+    transform 0.3s cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 0.3s cubic-bezier(0.2, 0, 0, 1),
+    border-color 0.3s cubic-bezier(0.2, 0, 0, 1);
 }
 .frame-card::before {
   position: absolute;
@@ -355,7 +367,9 @@
   border-right: 1.5px solid var(--accent);
   opacity: 0;
   transform: translate(-4px, 4px);
-  transition: opacity var(--ease), transform var(--ease);
+  transition:
+    opacity var(--ease),
+    transform var(--ease);
   content: "";
 }
 .frame-card__meta {
@@ -406,7 +420,7 @@
 }
 @media (pointer: coarse) {
   .filter-chip,
-.reel-nav {
+  .reel-nav {
     min-height: 44px;
   }
 }

@@ -1,8 +1,9 @@
-import { Suspense, lazy, startTransition } from "react";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { ProjectsSection } from "@/src/islands/ProjectsSection";
+import { lazy, startTransition, Suspense } from "react";
+
 import { projects } from "@/content/projects";
 import { buildCarouselProjects } from "@/lib/build-carousel-projects";
+import { ProjectsSection } from "@/src/islands/ProjectsSection";
 
 const carouselProjects = buildCarouselProjects(projects);
 import { installNativeScrollLayout } from "@/tests/helpers/projects-scroll";
@@ -22,12 +23,14 @@ test("resize keeps the committed carousel usable while a replacement render susp
   expect(video).toHaveAttribute("aria-pressed", "true");
   expect(scrollTo).toHaveBeenCalledTimes(1);
 
-  startTransition(() => rerender(
-    <Suspense fallback="Loading projects">
-      <ProjectsSection locale="en" projects={carouselProjects.slice(0, 1)} />
-      <SuspendReplacement />
-    </Suspense>,
-  ));
+  startTransition(() =>
+    rerender(
+      <Suspense fallback="Loading projects">
+        <ProjectsSection locale="en" projects={carouselProjects.slice(0, 1)} />
+        <SuspendReplacement />
+      </Suspense>,
+    ),
+  );
   await waitFor(() => expect(loadReplacement).toHaveBeenCalled());
   expect(screen.queryByText("Loading projects")).not.toBeInTheDocument();
   expect(container.querySelectorAll(".projects__slide")).toHaveLength(carouselProjects.length);

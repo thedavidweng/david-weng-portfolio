@@ -1,11 +1,6 @@
+import { aboutContent, contactContent, servicesContent, siteIdentity } from "@/content/site";
+import { buildCreativeWorkSchema, buildOrganizationSchema, buildPersonSchema, buildWebSiteSchema } from "@/lib/jsonld";
 import { getProjectBySlug } from "@/lib/projects";
-import {
-  buildCreativeWorkSchema,
-  buildOrganizationSchema,
-  buildPersonSchema,
-  buildWebSiteSchema
-} from "@/lib/jsonld";
-import { servicesContent, siteIdentity, contactContent, aboutContent } from "@/content/site";
 
 test("buildPersonSchema exposes identity, services catalog, and social links", () => {
   const schema = buildPersonSchema("en");
@@ -17,7 +12,7 @@ test("buildPersonSchema exposes identity, services catalog, and social links", (
     contactContent.linkedinHref,
     contactContent.instagramHref,
     contactContent.githubHref,
-    aboutContent.homepageHref
+    aboutContent.homepageHref,
   ]);
   expect(schema.knowsAbout).toEqual(siteIdentity.knowsAbout);
   expect(schema.knowsAbout).toContain("Content Operations");

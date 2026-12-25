@@ -16,17 +16,12 @@ function variantPath(src: string, width: number): string {
   return `${src.slice(0, dotIndex)}@${width}w${src.slice(dotIndex)}`;
 }
 
-export function buildSrcset(
-  src: string,
-  originalWidth?: number,
-): string | undefined {
+export function buildSrcset(src: string, originalWidth?: number): string | undefined {
   if (!originalWidth || originalWidth <= MIN_ORIGINAL_WIDTH) {
     return undefined;
   }
 
-  const candidates = RESPONSIVE_WIDTHS.flatMap((w) =>
-    w < originalWidth ? [`${variantPath(src, w)} ${w}w`] : [],
-  );
+  const candidates = RESPONSIVE_WIDTHS.flatMap((w) => (w < originalWidth ? [`${variantPath(src, w)} ${w}w`] : []));
 
   candidates.push(`${src} ${originalWidth}w`);
 
@@ -51,11 +46,13 @@ export function buildSrcSetArray(
   const aspectRatio = originalHeight / originalWidth;
   const variants: ResponsiveImage[] = RESPONSIVE_WIDTHS.flatMap((w) =>
     w < originalWidth
-      ? [{
-          src: variantPath(src, w),
-          width: w,
-          height: Math.round(w * aspectRatio),
-        }]
+      ? [
+          {
+            src: variantPath(src, w),
+            width: w,
+            height: Math.round(w * aspectRatio),
+          },
+        ]
       : [],
   );
 

@@ -1,7 +1,7 @@
-import { projects } from "@/content/projects";
 import { getArchiveCollection } from "@/content/archives";
-import { archiveItemsToProjectMedia, getArchiveCoverItem, getArchiveItemSource } from "@/lib/archives";
+import { projects } from "@/content/projects";
 import { getArchiveDirectory, scanArchiveItemsFromDirectory } from "@/lib/archive-server";
+import { archiveItemsToProjectMedia, getArchiveCoverItem, getArchiveItemSource } from "@/lib/archives";
 
 export function getProjectBySlug(slug: string) {
   const project = projects.find((entry) => entry.slug === slug);
@@ -17,7 +17,7 @@ export function getProjectBySlug(slug: string) {
   // before every asset has been added to the filesystem.
   const hydratedCollection = {
     ...collection,
-    items: scannedItems.length > 0 ? scannedItems : collection.items
+    items: scannedItems.length > 0 ? scannedItems : collection.items,
   };
   const cover = getArchiveCoverItem(hydratedCollection);
 
@@ -25,6 +25,6 @@ export function getProjectBySlug(slug: string) {
     ...project,
     coverImage: cover ? getArchiveItemSource(project.archiveGroup, cover) : project.coverImage,
     coverAlt: cover?.title ?? project.coverAlt,
-    media: archiveItemsToProjectMedia(hydratedCollection)
+    media: archiveItemsToProjectMedia(hydratedCollection),
   };
 }

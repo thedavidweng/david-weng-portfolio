@@ -10,9 +10,7 @@ export function aliasSitemapXml(distDir) {
   const sitemapPath = join(distDir, "sitemap.xml");
 
   if (!existsSync(sitemapChunkPath)) {
-    throw new Error(
-      `[sitemap-alias] Missing ${sitemapChunkPath} from @astrojs/sitemap. Run astro build first.`
-    );
+    throw new Error(`[sitemap-alias] Missing ${sitemapChunkPath} from @astrojs/sitemap. Run astro build first.`);
   }
 
   copyFileSync(sitemapChunkPath, sitemapPath);

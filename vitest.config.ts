@@ -1,10 +1,9 @@
-/// <reference types="vite-plus/test" />
+/// <reference types="vitest/config" />
 import { getViteConfig } from "astro/config";
-import path from "node:path";
 
 export default getViteConfig({
   resolve: {
-    alias: { "@": path.resolve(__dirname, ".") },
+    alias: { "@": import.meta.dirname },
   },
   test: {
     globals: true,
@@ -34,14 +33,7 @@ export default getViteConfig({
       provider: "v8",
       reporter: ["text", "lcov", "json-summary"],
       include: ["src/**/*.{ts,tsx}", "lib/**/*.{ts,tsx}"],
-      exclude: [
-        "node_modules/**",
-        "dist/**",
-        "**/*.d.ts",
-        "**/*.config.*",
-        "**/vitest.setup.ts",
-        "tests/helpers/**",
-      ],
+      exclude: ["node_modules/**", "dist/**", "**/*.d.ts", "**/*.config.*", "**/vitest.setup.ts", "tests/helpers/**"],
     },
   },
 });

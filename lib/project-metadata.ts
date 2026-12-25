@@ -1,6 +1,6 @@
-import type { Locale, ProjectItem } from "@/types/content";
 import { siteIdentity } from "@/content/site";
 import { getLocalizedText } from "@/lib/i18n";
+import type { Locale, ProjectItem } from "@/types/content";
 
 export type PageMetadata = {
   title: string;
@@ -26,8 +26,8 @@ export function buildProjectMetadata({ locale, pathname, project }: BuildProject
     canonical: pathname,
     languages: {
       en: `/projects/${project.slug}`,
-      zh: `/zh/projects/${project.slug}`
+      zh: `/zh/projects/${project.slug}`,
     },
-    image: project.coverImage
+    image: project.coverImage,
   };
 }

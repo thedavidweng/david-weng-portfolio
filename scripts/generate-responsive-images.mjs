@@ -1,11 +1,13 @@
 #!/usr/bin/env node
 
 import { existsSync, readdirSync } from "node:fs";
-import { join, dirname, basename, extname, relative, sep } from "node:path";
+import { basename, dirname, extname, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+
 import sharp from "sharp";
-import { MIN_ORIGINAL_WIDTH, RESPONSIVE_WIDTHS } from "../lib/responsive-srcset.ts";
+
 import { getImageWidth } from "../lib/image-dimensions.ts";
+import { MIN_ORIGINAL_WIDTH, RESPONSIVE_WIDTHS } from "../lib/responsive-srcset.ts";
 
 const PUBLIC_DIR = fileURLToPath(new URL("../public", import.meta.url));
 const PROJECTS_DIR = join(PUBLIC_DIR, "projects");
@@ -16,7 +18,9 @@ const force = process.argv.includes("--force");
 
 function findAvifFiles(dir) {
   return readdirSync(dir, { recursive: true, withFileTypes: true })
-    .filter((entry) => entry.isFile() && extname(entry.name).toLowerCase() === ".avif" && !/@\d+w\.avif$/i.test(entry.name))
+    .filter(
+      (entry) => entry.isFile() && extname(entry.name).toLowerCase() === ".avif" && !/@\d+w\.avif$/i.test(entry.name),
+    )
     .map((entry) => join(entry.parentPath, entry.name));
 }
 

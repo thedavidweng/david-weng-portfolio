@@ -5,7 +5,7 @@ export const projectSectionContent = {
   title: localized("Projects", "项目"),
   description: localized(
     "Current work spanning open source software, archive collections, films, and video.",
-    "当前作品包含开源软件、档案集合、电影与视频。"
+    "当前作品包含开源软件、档案集合、电影与视频。",
   ),
   filtersLabel: localized("Project categories", "项目分类"),
   carouselLabel: localized("Projects carousel", "项目轮播"),
@@ -20,8 +20,8 @@ export const projectSectionContent = {
     category: localized("Software", "软件"),
     teaser: localized(
       "Desktop apps for music, command line tools in Go, and 120+ merged pull requests upstream.",
-      "音乐桌面应用、Go 命令行工具，以及 120 多个被合并的上游 PR。"
+      "音乐桌面应用、Go 命令行工具，以及 120 多个被合并的上游 PR。",
     ),
-    coverLabel: localized("Rust, TypeScript, and Go", "Rust、TypeScript 与 Go")
-  }
+    coverLabel: localized("Rust, TypeScript, and Go", "Rust、TypeScript 与 Go"),
+  },
 };

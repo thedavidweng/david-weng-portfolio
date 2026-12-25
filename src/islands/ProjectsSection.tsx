@@ -1,13 +1,10 @@
-import { StrictMode, useMemo, type Ref } from "react";
-import { PortfolioImage } from "@/src/islands/_shared/PortfolioImage";
-import { useCarouselReel } from "@/src/islands/_shared/useCarouselReel";
+import { type Ref, StrictMode, useMemo } from "react";
+
 import { projectSectionContent } from "@/content/project-section";
 import { getLocalizedText, getProjectPath } from "@/lib/i18n";
-import {
-  buildProjectCategoryGroups,
-  getCategoryBySnap,
-  orderProjectsByCategory,
-} from "@/lib/project-carousel";
+import { buildProjectCategoryGroups, getCategoryBySnap, orderProjectsByCategory } from "@/lib/project-carousel";
+import { PortfolioImage } from "@/src/islands/_shared/PortfolioImage";
+import { useCarouselReel } from "@/src/islands/_shared/useCarouselReel";
 import type { CarouselProjectItem, Locale } from "@/types/content";
 
 type ProjectsSectionProps = {
@@ -16,31 +13,19 @@ type ProjectsSectionProps = {
 };
 
 export function ProjectsSection({ locale, projects }: ProjectsSectionProps) {
-  const orderedProjects = useMemo(
-    () => orderProjectsByCategory(projects),
-    [projects],
-  );
-  const categoryGroups = useMemo(
-    () => buildProjectCategoryGroups(orderedProjects, locale),
-    [orderedProjects, locale],
-  );
+  const orderedProjects = useMemo(() => orderProjectsByCategory(projects), [projects]);
+  const categoryGroups = useMemo(() => buildProjectCategoryGroups(orderedProjects, locale), [orderedProjects, locale]);
   const categories = useMemo(
     () => categoryGroups.map((group) => ({ id: group.id, label: group.label })),
     [categoryGroups],
   );
-  const {
-    viewportRef,
-    slideRefs,
-    activeIndex,
-    scrollReel,
-    scrollToCategory,
-  } = useCarouselReel(categoryGroups, orderedProjects.length);
+  const { viewportRef, slideRefs, activeIndex, scrollReel, scrollToCategory } = useCarouselReel(
+    categoryGroups,
+    orderedProjects.length,
+  );
 
   const activeCategory = useMemo(
-    () =>
-      getCategoryBySnap(categoryGroups, activeIndex)?.id ??
-      categoryGroups[0]?.id ??
-      "Client",
+    () => getCategoryBySnap(categoryGroups, activeIndex)?.id ?? categoryGroups[0]?.id ?? "Client",
     [activeIndex, categoryGroups],
   );
   const canScrollPrev = activeIndex > 0;
@@ -58,18 +43,13 @@ export function ProjectsSection({ locale, projects }: ProjectsSectionProps) {
                   {getLocalizedText(projectSectionContent.title, locale)}
                 </h2>
               </div>
-              <p className="section-head__intro">
-                {getLocalizedText(projectSectionContent.description, locale)}
-              </p>
+              <p className="section-head__intro">{getLocalizedText(projectSectionContent.description, locale)}</p>
             </div>
             <div className="projects__topbar">
               <div
                 className="projects__filters"
                 role="toolbar"
-                aria-label={getLocalizedText(
-                  projectSectionContent.filtersLabel,
-                  locale,
-                )}
+                aria-label={getLocalizedText(projectSectionContent.filtersLabel, locale)}
               >
                 {categories.map((category) => (
                   <button
@@ -86,44 +66,29 @@ export function ProjectsSection({ locale, projects }: ProjectsSectionProps) {
               </div>
               <div className="projects__reel-controls">
                 <button
-                  aria-label={getLocalizedText(
-                    projectSectionContent.previousLabel,
-                    locale,
-                  )}
+                  aria-label={getLocalizedText(projectSectionContent.previousLabel, locale)}
                   aria-controls="projects-carousel"
                   className="reel-nav"
                   disabled={!canScrollPrev}
                   onClick={() => scrollReel("previous")}
                   type="button"
                 >
-                  {getLocalizedText(
-                    projectSectionContent.previousButtonText,
-                    locale,
-                  )}
+                  {getLocalizedText(projectSectionContent.previousButtonText, locale)}
                 </button>
                 <button
-                  aria-label={getLocalizedText(
-                    projectSectionContent.nextLabel,
-                    locale,
-                  )}
+                  aria-label={getLocalizedText(projectSectionContent.nextLabel, locale)}
                   aria-controls="projects-carousel"
                   className="reel-nav"
                   disabled={!canScrollNext}
                   onClick={() => scrollReel("next")}
                   type="button"
                 >
-                  {getLocalizedText(
-                    projectSectionContent.nextButtonText,
-                    locale,
-                  )}
+                  {getLocalizedText(projectSectionContent.nextButtonText, locale)}
                 </button>
               </div>
             </div>
             <section
-              aria-label={getLocalizedText(
-                projectSectionContent.carouselLabel,
-                locale,
-              )}
+              aria-label={getLocalizedText(projectSectionContent.carouselLabel, locale)}
               className="projects__viewport"
               id="projects-carousel"
               ref={viewportRef}
@@ -189,21 +154,13 @@ function ProjectCard({
       </div>
       <div className="project-card__content">
         <div className="project-card__meta">
-          <span>
-            {getLocalizedText(project.category, locale)}
-          </span>
+          <span>{getLocalizedText(project.category, locale)}</span>
           <span>{project.year}</span>
         </div>
-        <h3 className="project-card__title">
-          {getLocalizedText(project.title, locale)}
-        </h3>
-        <p className="project-card__summary">
-          {getLocalizedText(project.teaser, locale)}
-        </p>
+        <h3 className="project-card__title">{getLocalizedText(project.title, locale)}</h3>
+        <p className="project-card__summary">{getLocalizedText(project.teaser, locale)}</p>
         <div className="project-card__footer">
-          <span>
-            {getLocalizedText(project.coverLabel, locale)}
-          </span>
+          <span>{getLocalizedText(project.coverLabel, locale)}</span>
         </div>
       </div>
     </a>

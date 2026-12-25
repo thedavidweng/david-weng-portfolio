@@ -16,8 +16,8 @@ async function cf(path, init = {}) {
     headers: {
       Authorization: `Bearer ${token}`,
       "Content-Type": "application/json",
-      ...init.headers
-    }
+      ...init.headers,
+    },
   });
   const json = await response.json();
   if (!json.success) {
@@ -30,16 +30,14 @@ async function cf(path, init = {}) {
 async function patchSetting(id, value) {
   const result = await cf(`/zones/${ZONE_ID}/settings/${id}`, {
     method: "PATCH",
-    body: JSON.stringify({ value })
+    body: JSON.stringify({ value }),
   });
   console.log(`OK: ${id} = ${JSON.stringify(result.value ?? result)}`);
 }
 
 async function ensureWwwRedirectRule() {
   const ruleset = await cf(`/zones/${ZONE_ID}/rulesets/${REDIRECT_RULESET_ID}`);
-  const existing = ruleset.rules?.find(
-    (rule) => rule.description === "Redirect www.davidweng.eu.org to apex"
-  );
+  const existing = ruleset.rules?.find((rule) => rule.description === "Redirect www.davidweng.eu.org to apex");
   if (existing) {
     console.log("OK: www→apex redirect rule already present");
     return;
@@ -55,13 +53,13 @@ async function ensureWwwRedirectRule() {
       action_parameters: {
         from_value: {
           target_url: {
-            expression: 'concat("https://davidweng.eu.org", http.request.uri.path)'
+            expression: 'concat("https://davidweng.eu.org", http.request.uri.path)',
           },
           status_code: 301,
-          preserve_query_string: true
-        }
-      }
-    })
+          preserve_query_string: true,
+        },
+      },
+    }),
   });
   console.log("OK: created www→apex redirect rule");
 }
@@ -69,7 +67,7 @@ async function ensureWwwRedirectRule() {
 async function ensureBotFightModeOff() {
   const result = await cf(`/zones/${ZONE_ID}/bot_management`, {
     method: "PUT",
-    body: JSON.stringify({ fight_mode: false })
+    body: JSON.stringify({ fight_mode: false }),
   });
   console.log(`OK: bot_management.fight_mode = ${result.fight_mode}`);
 }
@@ -91,7 +89,7 @@ async function main() {
     ["cache_level", "aggressive"],
     ["development_mode", "off"],
     ["minify", { css: "off", html: "off", js: "off" }],
-    ["mirage", "off"]
+    ["mirage", "off"],
   ];
 
   for (const [id, value] of settings) {

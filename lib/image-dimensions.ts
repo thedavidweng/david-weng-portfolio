@@ -1,6 +1,7 @@
 import { closeSync, openSync, readFileSync, readSync } from "node:fs";
-import { imageSize } from "image-size";
 import { join } from "node:path";
+
+import { imageSize } from "image-size";
 
 const cache = new Map<string, number | undefined>();
 

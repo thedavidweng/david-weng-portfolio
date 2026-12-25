@@ -14,13 +14,13 @@ export function installMatchMedia() {
         return media.matches;
       },
       addEventListener: (_type: string, listener: () => void) => media.listeners.push(listener),
-      removeEventListener: () => undefined
+      removeEventListener: () => undefined,
     };
   });
   return {
     set: (query: string, matches: boolean) => {
       state(query).matches = matches;
     },
-    fire: (query: string) => state(query).listeners.forEach((listener) => listener())
+    fire: (query: string) => state(query).listeners.forEach((listener) => listener()),
   };
 }

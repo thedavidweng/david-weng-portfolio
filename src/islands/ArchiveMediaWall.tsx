@@ -1,17 +1,12 @@
 import { StrictMode, useMemo, useState, useSyncExternalStore } from "react";
-import {
-  RowsPhotoAlbum,
-  StaticPhotoAlbum,
-  computeRowsLayout,
-  type Photo,
-} from "react-photo-album";
+import { computeRowsLayout, type Photo, RowsPhotoAlbum, StaticPhotoAlbum } from "react-photo-album";
 import "react-photo-album/rows.css";
-import type { Locale, LocalizedText, ProjectMediaItem } from "@/types/content";
 import { getLocalizedText } from "@/lib/i18n";
-import { ProjectMediaLightbox } from "@/src/islands/ProjectMediaLightbox";
-import { getHostname } from "@/lib/url";
 import { buildSrcSetArray } from "@/lib/responsive-srcset";
-import { YOUTUBE_ICON_PATH, EXTERNAL_LINK_ICON_PATH } from "@/src/icons";
+import { getHostname } from "@/lib/url";
+import { EXTERNAL_LINK_ICON_PATH, YOUTUBE_ICON_PATH } from "@/src/icons";
+import { ProjectMediaLightbox } from "@/src/islands/ProjectMediaLightbox";
+import type { Locale, LocalizedText, ProjectMediaItem } from "@/types/content";
 
 type ArchiveMediaWallProps = {
   locale: Locale;
@@ -44,15 +39,8 @@ const STATIC_ALBUM_SPACING = 18;
 const STATIC_ALBUM_PADDING = 0;
 const STATIC_ALBUM_MIN_PHOTOS = 1;
 
-function isDimensionalImageItem(
-  item: ProjectMediaItem,
-): item is DimensionalMediaItem {
-  return (
-    item.type === "image" &&
-    Boolean(item.src) &&
-    Boolean(item.width) &&
-    Boolean(item.height)
-  );
+function isDimensionalImageItem(item: ProjectMediaItem): item is DimensionalMediaItem {
+  return item.type === "image" && Boolean(item.src) && Boolean(item.width) && Boolean(item.height);
 }
 
 function getOverlayLinkMeta(href: string): OverlayLinkMeta {
@@ -108,10 +96,7 @@ export function ArchiveMediaWall({
     getStaticAlbumSnapshot,
   );
 
-  const dimensionalItems = useMemo(
-    () => items.filter(isDimensionalImageItem),
-    [items],
-  );
+  const dimensionalItems = useMemo(() => items.filter(isDimensionalImageItem), [items]);
 
   const photos = useMemo<ArchivePhoto[]>(
     () =>
@@ -175,9 +160,7 @@ export function ArchiveMediaWall({
             return null;
           }
 
-          const linkMeta = photo.item.href
-            ? getOverlayLinkMeta(photo.item.href)
-            : null;
+          const linkMeta = photo.item.href ? getOverlayLinkMeta(photo.item.href) : null;
 
           return (
             <div className="project-media__wall-overlay">
@@ -263,11 +246,7 @@ export function ArchiveMediaWall({
             }}
           />
         ) : staticModel ? (
-          <StaticPhotoAlbum
-            {...sharedAlbumProps}
-            layout="rows"
-            model={staticModel}
-          />
+          <StaticPhotoAlbum {...sharedAlbumProps} layout="rows" model={staticModel} />
         ) : null}
         <ProjectMediaLightbox
           activeIndex={activeIndex}
@@ -286,11 +265,7 @@ function ArchiveOverlayIcon({ type }: { type: OverlayLinkMeta["icon"] }) {
   const path = type === "youtube" ? YOUTUBE_ICON_PATH : EXTERNAL_LINK_ICON_PATH;
 
   return (
-    <svg
-      aria-hidden="true"
-      className="project-media__wall-link-icon"
-      viewBox="0 0 24 24"
-    >
+    <svg aria-hidden="true" className="project-media__wall-link-icon" viewBox="0 0 24 24">
       <path d={path} fill="currentColor" />
     </svg>
   );

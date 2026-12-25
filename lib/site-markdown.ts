@@ -1,19 +1,7 @@
-import type { Locale } from "@/types/content";
-import {
-  siteIdentity,
-  heroContent,
-  contactContent,
-  navigationItems,
-  blogUrl
-} from "@/content/site";
-import {
-  formatServices,
-  formatProjects,
-  formatAbout,
-  formatEndpoints,
-  formatSoftware
-} from "@/lib/agent-content";
+import { blogUrl, contactContent, heroContent, navigationItems, siteIdentity } from "@/content/site";
+import { formatAbout, formatEndpoints, formatProjects, formatServices, formatSoftware } from "@/lib/agent-content";
 import { SITE_URL } from "@/lib/site-config";
+import type { Locale } from "@/types/content";
 
 function formatContact(): string {
   return `- **Email**: [${contactContent.emailDisplay}](mailto:${contactContent.email})
@@ -24,9 +12,7 @@ function formatContact(): string {
 }
 
 function formatNavigation(locale: Locale): string {
-  return navigationItems
-    .map((item) => `- [${item.label[locale]}](${item.href})`)
-    .join("\n");
+  return navigationItems.map((item) => `- [${item.label[locale]}](${item.href})`).join("\n");
 }
 
 function buildSections(locale: Locale): Array<[string, string]> {
@@ -37,7 +23,7 @@ function buildSections(locale: Locale): Array<[string, string]> {
     ["About", formatAbout(locale)],
     ["Contact", formatContact()],
     ["Site Navigation", formatNavigation(locale)],
-    ["Agent Endpoints", formatEndpoints("linked")]
+    ["Agent Endpoints", formatEndpoints("linked")],
   ];
 }
 

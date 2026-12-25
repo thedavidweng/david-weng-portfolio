@@ -13,6 +13,10 @@ pnpm 12 installed this repo and ran its scripts. The install is the slow part of
 - CI keeps `actions/setup-node` (`node-version: lts/*`) next to `oven-sh/setup-bun` (`bun-version: 1.4.4`). There is no Actions cache for the Bun install cache.
 - Dependabot's package ecosystem is `bun`.
 
+## Amendment (2026-12-25)
+
+Bun 1.5 also lints, formats, and type-checks (`bun lint`, `bun fmt`, `bun check`), so Vite+ and the `vite` override are gone. The catalog and one-package `workspaces` entry went with them. Vitest stays because the page tests render `.astro` files through Astro's Vite config. CI installs Bun and Node from `mise.toml` through `jdx/mise-action`. `minimumReleaseAge` is one week.
+
 ## Consequences
 
 - pnpm `trustPolicy: no-downgrade` and `trustPolicyExclude` have no Bun equivalent. `peerDependencyRules` does not either; the catalog overrides still pin `vite` and `vitest`.

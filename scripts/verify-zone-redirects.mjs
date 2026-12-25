@@ -4,8 +4,7 @@ const ZONE_ID = "b67d2a0bef27e51f5325b579013c78a4";
 const REDIRECT_RULESET_ID = "4543589b903540c78ab94395e6813c07";
 const APEX = "davidweng.eu.org";
 const WWW = "www.davidweng.eu.org";
-const UA =
-  "Mozilla/5.0 (compatible; davidweng-portfolio-verify/1.0; +https://davidweng.eu.org)";
+const UA = "Mozilla/5.0 (compatible; davidweng-portfolio-verify/1.0; +https://davidweng.eu.org)";
 
 /** @param {string} path */
 async function cfGet(path) {
@@ -15,7 +14,7 @@ async function cfGet(path) {
   }
 
   const response = await fetch(`https://api.cloudflare.com/client/v4${path}`, {
-    headers: { Authorization: `Bearer ${token}` }
+    headers: { Authorization: `Bearer ${token}` },
   });
   const json = await response.json();
   if (!json.success) {
@@ -29,13 +28,13 @@ async function probeRedirect(url) {
   const response = await fetch(url, {
     method: "GET",
     redirect: "manual",
-    headers: { "User-Agent": UA }
+    headers: { "User-Agent": UA },
   });
 
   return {
     url,
     status: response.status,
-    location: response.headers.get("location")
+    location: response.headers.get("location"),
   };
 }
 
@@ -70,16 +69,12 @@ async function inspectZoneRules() {
   console.log(`bot_management.fight_mode: ${botManagement?.fight_mode}`);
 
   const ruleset = await cfGet(`/zones/${ZONE_ID}/rulesets/${REDIRECT_RULESET_ID}`);
-  const wwwRule = ruleset?.rules?.find((rule) =>
-    String(rule.description ?? "").includes("www.davidweng.eu.org")
-  );
+  const wwwRule = ruleset?.rules?.find((rule) => rule.description === `Redirect ${WWW} to apex`);
 
   if (wwwRule) {
     console.log(`www redirect rule: enabled=${wwwRule.enabled}, action=${wwwRule.action}`);
     console.log(`  expression: ${wwwRule.expression}`);
-    console.log(
-      `  target: ${wwwRule.action_parameters?.from_value?.target_url?.expression ?? "(unknown)"}`
-    );
+    console.log(`  target: ${wwwRule.action_parameters?.from_value?.target_url?.expression ?? "(unknown)"}`);
   } else {
     console.log("www redirect rule: MISSING");
   }
@@ -97,9 +92,9 @@ async function runCurlChecks() {
     [
       "HTTPS www preserves path and query on apex",
       `https://${WWW}/projects/fraud/?lang=en`,
-      `https://${APEX}/projects/fraud/?lang=en`
+      `https://${APEX}/projects/fraud/?lang=en`,
     ],
-    ["HTTPS apex serves without redirect", `https://${APEX}/`, null]
+    ["HTTPS apex serves without redirect", `https://${APEX}/`, null],
   ];
 
   let passed = 0;
@@ -111,7 +106,7 @@ async function runCurlChecks() {
   }
 
   const agent = await fetch(`https://${APEX}/agent`, {
-    headers: { "User-Agent": UA, Accept: "application/json" }
+    headers: { "User-Agent": UA, Accept: "application/json" },
   });
   const mitigated = agent.headers.get("cf-mitigated");
   const contentType = agent.headers.get("content-type") ?? "";

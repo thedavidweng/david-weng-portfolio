@@ -1,6 +1,6 @@
-import type { Locale } from "@/types/content";
 import { buildAgentData } from "@/lib/agent-content";
 import { SITE_URL } from "@/lib/site-config";
+import type { Locale } from "@/types/content";
 
 const panelStyle = {
   fontFamily: "system-ui, -apple-system, sans-serif",
@@ -85,25 +85,19 @@ export function AgentView({ locale }: AgentViewProps) {
         <h2 id="contact-heading">Contact</h2>
         <ul>
           <li>
-            Email:{" "}
-            <a href={`mailto:${data.contact.email}`}>
-              {data.contact.emailDisplay}
-            </a>
+            Email: <a href={`mailto:${data.contact.email}`}>{data.contact.emailDisplay}</a>
           </li>
           <li>
-            LinkedIn:{" "}
-            <a href={data.contact.linkedIn}>{data.contact.linkedIn}</a>
+            LinkedIn: <a href={data.contact.linkedIn}>{data.contact.linkedIn}</a>
           </li>
           <li>
-            Instagram:{" "}
-            <a href={data.contact.instagram}>{data.contact.instagram}</a>
+            Instagram: <a href={data.contact.instagram}>{data.contact.instagram}</a>
           </li>
           <li>
             GitHub: <a href={data.contact.github}>{data.contact.github}</a>
           </li>
           <li>
-            Homepage:{" "}
-            <a href={data.contact.homepage}>{data.contact.homepage}</a>
+            Homepage: <a href={data.contact.homepage}>{data.contact.homepage}</a>
           </li>
         </ul>
       </section>
@@ -128,8 +122,7 @@ export function AgentView({ locale }: AgentViewProps) {
         <ul>
           {data.meta.endpoints.map((endpoint) => (
             <li key={endpoint.url}>
-              <a href={endpoint.url}>{endpoint.url.replace(SITE_URL, "")}</a>:{" "}
-              {endpoint.description}
+              <a href={endpoint.url}>{endpoint.url.replace(SITE_URL, "")}</a>: {endpoint.description}
             </li>
           ))}
         </ul>
@@ -140,9 +133,8 @@ export function AgentView({ locale }: AgentViewProps) {
       <footer>
         <p>
           <small>
-            This is an agent-optimized view of {SITE_URL}. For the full
-            experience, visit the <a href={SITE_URL}>homepage</a>. Available in:
-            English, 中文
+            This is an agent-optimized view of {SITE_URL}. For the full experience, visit the{" "}
+            <a href={SITE_URL}>homepage</a>. Available in: English, 中文
           </small>
         </p>
       </footer>

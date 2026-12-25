@@ -27,11 +27,11 @@ export function toggleTheme(x = innerWidth / 2, y = 0) {
     .then(() => {
       root.animate(
         { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
-        { duration: 560, easing: "cubic-bezier(0.2, 0, 0, 1)", pseudoElement: "::view-transition-new(root)" }
+        { duration: 560, easing: "cubic-bezier(0.2, 0, 0, 1)", pseudoElement: "::view-transition-new(root)" },
       );
     })
     .catch(() => {});
-  transition.finished.finally(() => delete root.dataset.themeTransition);
+  void transition.finished.finally(() => delete root.dataset.themeTransition);
 }
 
 export function initThemeToggle() {

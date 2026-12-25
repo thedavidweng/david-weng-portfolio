@@ -1,7 +1,9 @@
-import { closeSync, openSync, readFileSync, readSync, readdirSync, statSync } from "node:fs";
+import { closeSync, openSync, readdirSync, readFileSync, readSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { getArchiveStoragePath } from "@/content/archives/_shared";
+
 import { imageSize } from "image-size";
+
+import { getArchiveStoragePath } from "@/content/archives/_shared";
 import type { ArchiveCollection, ArchiveGroup, ArchiveItem, ArchiveItemKind } from "@/types/content";
 
 const archiveFolderKindMap: Record<string, ArchiveItemKind> = {
@@ -14,7 +16,7 @@ const archiveFolderKindMap: Record<string, ArchiveItemKind> = {
   booklet: "booklet",
   signage: "signage",
   report: "report",
-  video: "video"
+  video: "video",
 };
 
 const ignoredArchiveFiles = new Set([".gitkeep", ".DS_Store", "README.md"]);
@@ -34,7 +36,7 @@ const archiveFallbackDimensions: Record<ArchiveItemKind, { width: number; height
   booklet: { width: 1600, height: 1200 },
   signage: { width: 1200, height: 1800 },
   report: { width: 1600, height: 1200 },
-  video: { width: 1920, height: 1080 }
+  video: { width: 1920, height: 1080 },
 };
 
 export function getArchiveDirectory(group: ArchiveGroup) {
@@ -47,7 +49,7 @@ export function scanArchiveItemsFromDirectory(directory: string, collection: Arc
 
   for (const [folder, kind] of Object.entries(archiveFolderKindMap)) {
     const folderPath = join(directory, folder);
-    let entries: string[] = [];
+    let entries: string[];
 
     try {
       entries = readdirSync(folderPath);
@@ -74,7 +76,7 @@ export function scanArchiveItemsFromDirectory(directory: string, collection: Arc
         featured: override?.featured,
         hidden: override?.hidden,
         order: override?.order,
-        notes: override?.notes
+        notes: override?.notes,
       });
     }
   }

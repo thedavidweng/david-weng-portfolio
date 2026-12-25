@@ -3,10 +3,7 @@ import { localized } from "@/lib/i18n";
 export const projectDetailContent = {
   backLabel: localized("Back to projects", "返回项目列表"),
   highlightsTitle: localized("Highlights", "亮点"),
-  externalHint: localized(
-    "Opens the published article on an external site.",
-    "将打开外部站点上的已发布文章。"
-  ),
+  externalHint: localized("Opens the published article on an external site.", "将打开外部站点上的已发布文章。"),
   publicationLabel: localized("Published in", "发表于"),
   externalDestinationLabel: localized("Destination", "访问目标"),
   materialsTitle: localized("Archives", "档案墙"),
@@ -22,5 +19,5 @@ export const projectDetailContent = {
   watchOnYouTubeLabel: localized("Watch on YouTube", "前往 YouTube 观看"),
   castAndCrewTitle: localized("Cast and Crew", "演职人员"),
   stillsTitle: localized("Stills", "剧照"),
-  postersTitle: localized("Posters", "海报")
+  postersTitle: localized("Posters", "海报"),
 };
