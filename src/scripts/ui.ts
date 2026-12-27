@@ -15,6 +15,7 @@ export function initCopyButtons() {
     const copy = async () => {
       if (!(await copyText(button.dataset.copy!))) return;
       clearTimeout(timer);
+      button.style.minWidth ||= `${button.offsetWidth}px`;
       button.dataset.copied = "";
       label.textContent = button.dataset.copiedLabel ?? idle;
       timer = window.setTimeout(() => {

@@ -29,6 +29,7 @@ test("copy buttons confirm a copy, then reset after a delay", async () => {
   expect(writeText).toHaveBeenCalledWith("a@b.c");
   expect(labelled).toHaveAttribute("data-copied");
   expect(labelled).toHaveTextContent("Copied");
+  expect(labelled.style.minWidth).not.toBe("");
   labelled.click();
   await vi.advanceTimersByTimeAsync(1000);
   expect(labelled).toHaveTextContent("Copied");
