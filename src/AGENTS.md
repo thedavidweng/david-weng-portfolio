@@ -1,5 +1,7 @@
 # Pages, islands and endpoints
 
+Islands import labels from `content/project-section.ts` and `content/project-detail.ts`, never from `content/projects.ts`, which drags every archive collection into the browser bundle.
+
 ## Agent-Visible Endpoints
 
 | Endpoint | Format | Purpose | Human Equivalent |
