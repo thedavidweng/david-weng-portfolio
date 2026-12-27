@@ -12,7 +12,7 @@
 
 ## Cursor Cloud specific instructions
 
-This is a static Astro 7 + React 19 site (Bun installs, Node runs Astro, Vitest, and `cf`). Standard commands live in `README.md` (`bun run dev`, `bun run test`, `bun run lint`, `bun run typecheck`, `bun run build`) and `package.json` scripts; the agent-content checks live in **Testing Agent Content** above.
+This is a static Astro 7 + React 19 site (Bun installs, Node runs Astro, Vitest, and `cf`). Standard commands live in `README.md` (`bun run dev`, `bun run test`, `bun run lint`, `bun run typecheck`, `bun run build`) and `package.json` scripts; the agent-content checks live in **Testing Agent Content** in [src/AGENTS.md](../src/AGENTS.md).
 
 - **Node version:** always the latest LTS. `mise.toml` has `node = "lts"` and `bun = "1.5.0"`; CI installs both from that file through `jdx/mise-action`. `package.json` `engines` stays the `>=24` floor. Do not add `.nvmrc`, `.node-version`, fnm, nvm, or a fixed Node version anywhere. On Cloud Agent VMs, `/exec-daemon/node` (often Node 22) can shadow the toolchain on `PATH` — prefer `mise exec -- bun run …` or ensure mise’s Node precedes `/exec-daemon` on `PATH`.
 - **Dev server:** `bun run dev` serves at `http://localhost:4321`. It is a static site with no database or external service dependencies, so no extra services are needed.

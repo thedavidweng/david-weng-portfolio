@@ -41,7 +41,7 @@
 |---|---|
 | `src/islands/AgentModeGate.tsx` | `?mode=agent` client gate (requires JS) |
 | `src/islands/AgentView.tsx` | Full agent HTML panel (used by `AgentModeGate`) |
-| `src/pages/agent.ts` | `/agent` JSON endpoint (`lib/agent-endpoint.ts`, en + zh) |
+| `src/pages/agent.ts` | `/agent` JSON endpoint (`lib/agent-content.ts`, en + zh) |
 | `src/pages/llms.txt.ts` | `/llms.txt` — `lib/llms-txt.ts`, auto-generated from `content/*` |
 | `src/pages/llms-full.txt.ts` | `/llms-full.txt` — `lib/site-markdown.ts` |
 | `src/pages/index.md.ts` | `/index.md` — `lib/site-markdown.ts` |
