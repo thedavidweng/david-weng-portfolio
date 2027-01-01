@@ -1,12 +1,17 @@
 {
   "extends": "astro/tsconfigs/strict",
   "compilerOptions": {
-    "ignoreDeprecations": "6.0",
     "paths": { "@/*": ["./*"] },
     "jsx": "react-jsx",
     "jsxImportSource": "react",
     "types": ["vitest/globals", "@testing-library/jest-dom/vitest"]
   },
-  "include": ["src/**/*", "content/**/*", "lib/**/*", "tests/**/*", "vitest.setup.ts"],
+  "contentMappers": [
+    {
+      "package": "@astrojs/ts-content-mapper",
+      "extensions": [".astro"]
+    }
+  ],
+  "include": [".astro/types.d.ts", "src/**/*", "content/**/*", "lib/**/*", "tests/**/*", "vitest.setup.ts"],
   "exclude": ["node_modules", "dist"]
 }
